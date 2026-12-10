@@ -1,0 +1,62 @@
+{
+  "name": "divoom-pixoo64-watchface-editor",
+  "productName": "PIXOO64 Watchface Editor",
+  "version": "0.1.12",
+  "private": true,
+  "author": "Divoom",
+  "description": "Divoom PIXOO64 64×64 watchface editor",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DivoomDevelop/pixoo64_dial_tool.git"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base ./",
+    "preview": "vite preview --host 127.0.0.1",
+    "desktop:start": "npm run build && electron .",
+    "desktop:make:win": "npm run build && electron-builder --win nsis --x64 --publish never -c.electronDist=node_modules/electron/dist",
+    "desktop:make:portable": "npm run build && electron-builder --win portable --x64 --publish never -c.electronDist=node_modules/electron/dist",
+    "desktop:make:mac": "npm run build && electron-builder --mac dmg --publish never",
+    "sync:firmware": "node scripts/sync-firmware.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "electron": "41.3.0",
+    "electron-builder": "26.15.3",
+    "vite": "6.3.5"
+  },
+  "build": {
+    "appId": "com.divoom.pixoo64.watchface.editor",
+    "directories": { "output": "out" },
+    "files": ["dist/**", "desktop/**", "package.json"],
+    "win": {
+      "target": "nsis",
+      "artifactName": "PIXOO64-Watchface-Editor-${version}-win-${arch}-setup.${ext}",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "PIXOO64-Watchface-Editor-${version}-win-${arch}-portable.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.graphics-design",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false,
+      "artifactName": "PIXOO64-Watchface-Editor-${version}-mac-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

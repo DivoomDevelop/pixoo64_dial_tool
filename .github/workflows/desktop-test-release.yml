@@ -1,0 +1,114 @@
+name: Desktop test release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-test-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.platform }} ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            arch: x64
+            runner: windows-latest
+            artifact: '*-win-x64-setup.exe'
+          - platform: macos
+            arch: arm64
+            runner: macos-15
+            artifact: '*-mac-arm64.dmg'
+          - platform: macos
+            arch: x64
+            runner: macos-15-intel
+            artifact: '*-mac-x64.dmg'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build and verify Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          npm run desktop:make:win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/smoke-packaged.cjs 'out/win-unpacked/PIXOO64 Watchface Editor.exe'
+      - name: Build and verify macOS disk image
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          BUILD_ARCH: ${{ matrix.arch }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          npm run desktop:make:mac -- --"$BUILD_ARCH"
+          image=(out/*-mac-"$BUILD_ARCH".dmg)
+          hdiutil verify "${image[0]}"
+          mount=$(mktemp -d "$RUNNER_TEMP/pixoo64-dmg.XXXXXX")
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "${image[0]}"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/PIXOO64 Watchface Editor.app"
+          executable="$app/Contents/MacOS/PIXOO64 Watchface Editor"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          if [[ "$BUILD_ARCH" == x64 ]]; then
+            test "$(lipo -archs "$executable")" = x86_64
+          else
+            test "$(lipo -archs "$executable")" = arm64
+          fi
+          node scripts/smoke-packaged.cjs "$executable"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
+          path: out/${{ matrix.artifact }}
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          path: release-assets
+          merge-multiple: true
+      - name: Publish installers and SHA-256 checksums
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          prefix="PIXOO64-Watchface-Editor-$version"
+          files=("$prefix-win-x64-setup.exe" "$prefix-mac-arm64.dmg" "$prefix-mac-x64.dmg")
+          cd release-assets
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          Test installers for the PIXOO64 64×64 watchface editor. The packages include offline templates and device fonts.
+
+          - Windows x64 uses `win-x64-setup.exe`. The installer is unsigned.
+          - Apple silicon uses `mac-arm64.dmg` and Intel Macs use `mac-x64.dmg`. Both apps are ad-hoc signed and are distributed without Apple notarization.
+          - Use `SHA256SUMS.txt` to verify the downloads.
+          NOTES
+          printf '\n[Source commit](https://github.com/%s/commit/%s)\n' "$GITHUB_REPOSITORY" "$GITHUB_SHA" >> "$RUNNER_TEMP/release-notes.md"
+          gh release create "desktop-test-v$version" "${files[@]}" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "PIXOO64 Watchface Editor $version" --notes-file "$RUNNER_TEMP/release-notes.md"

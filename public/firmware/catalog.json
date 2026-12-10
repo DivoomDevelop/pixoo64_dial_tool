@@ -1,0 +1,2410 @@
+{
+  "clockWriteThreshold": 1103,
+  "slotCount": 128,
+  "fonts": [
+    {
+      "id": 2,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/2.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 4,
+      "type": 0,
+      "width": 14,
+      "height": 14,
+      "charset": "",
+      "asset": "14/4.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 18,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "0123456789km-/:%cfABCDEFGHIJKLMNOPQRSTUVWXYZud.+~#",
+      "asset": "14/18.bin",
+      "glyphCount": 44
+    },
+    {
+      "id": 20,
+      "type": 1,
+      "width": 6,
+      "height": 14,
+      "charset": "0123456789km-/:%cf",
+      "asset": "14/20.bin",
+      "glyphCount": 18
+    },
+    {
+      "id": 22,
+      "type": 1,
+      "width": 7,
+      "height": 11,
+      "charset": "0123456789km-/:%cf",
+      "asset": "14/22.bin",
+      "glyphCount": 18
+    },
+    {
+      "id": 24,
+      "type": 1,
+      "width": 8,
+      "height": 14,
+      "charset": "0123456789",
+      "asset": "14/24.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 26,
+      "type": 1,
+      "width": 7,
+      "height": 7,
+      "charset": "0123456789km-/:%cfABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/26.bin",
+      "glyphCount": 44
+    },
+    {
+      "id": 28,
+      "type": 1,
+      "width": 6,
+      "height": 14,
+      "charset": "0123456789km-/:%cf",
+      "asset": "14/28.bin",
+      "glyphCount": 18
+    },
+    {
+      "id": 30,
+      "type": 1,
+      "width": 4,
+      "height": 9,
+      "charset": "0123456789",
+      "asset": "14/30.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 32,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/32.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 34,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "0123456789km-/:%cfABCDEFGHIJKLMNOPQRSTUVWXYZud.+~#",
+      "asset": "14/34.bin",
+      "glyphCount": 50
+    },
+    {
+      "id": 36,
+      "type": 1,
+      "width": 4,
+      "height": 9,
+      "charset": "0123456789",
+      "asset": "14/36.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 40,
+      "type": 1,
+      "width": 3,
+      "height": 5,
+      "charset": "ap",
+      "asset": "14/40.bin",
+      "glyphCount": 2
+    },
+    {
+      "id": 42,
+      "type": 1,
+      "width": 7,
+      "height": 9,
+      "charset": "0123456789km-/:%cfABCDEFGHIJKLMNOPQRSTUVWXYZud.",
+      "asset": "14/42.bin",
+      "glyphCount": 47
+    },
+    {
+      "id": 44,
+      "type": 1,
+      "width": 6,
+      "height": 14,
+      "charset": "0123456789km.",
+      "asset": "14/44.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 46,
+      "type": 1,
+      "width": 5,
+      "height": 13,
+      "charset": "0123456789km./:%cf",
+      "asset": "14/46.bin",
+      "glyphCount": 18
+    },
+    {
+      "id": 48,
+      "type": 1,
+      "width": 7,
+      "height": 9,
+      "charset": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+      "asset": "14/48.bin",
+      "glyphCount": 60
+    },
+    {
+      "id": 50,
+      "type": 1,
+      "width": 4,
+      "height": 7,
+      "charset": "0123456789",
+      "asset": "14/50.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 52,
+      "type": 0,
+      "width": 13,
+      "height": 13,
+      "charset": "",
+      "asset": "14/52.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 54,
+      "type": 1,
+      "width": 4,
+      "height": 10,
+      "charset": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/54.bin",
+      "glyphCount": 36
+    },
+    {
+      "id": 56,
+      "type": 1,
+      "width": 5,
+      "height": 10,
+      "charset": "0123456789",
+      "asset": "14/56.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 58,
+      "type": 0,
+      "width": 12,
+      "height": 12,
+      "charset": "",
+      "asset": "14/58.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 60,
+      "type": 1,
+      "width": 5,
+      "height": 11,
+      "charset": "0123456789",
+      "asset": "14/60.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 62,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/62.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 76,
+      "type": 1,
+      "width": 6,
+      "height": 14,
+      "charset": "0123456789",
+      "asset": "14/76.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 78,
+      "type": 1,
+      "width": 4,
+      "height": 8,
+      "charset": "0123456789",
+      "asset": "14/78.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 80,
+      "type": 1,
+      "width": 5,
+      "height": 7,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789[]{}#%^*+=_\\|&<>-,?!'~/:;()\"",
+      "asset": "14/80.bin",
+      "glyphCount": 90
+    },
+    {
+      "id": 82,
+      "type": 1,
+      "width": 3,
+      "height": 5,
+      "charset": "0123456789",
+      "asset": "14/82.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 84,
+      "type": 1,
+      "width": 6,
+      "height": 10,
+      "charset": "0123456789",
+      "asset": "14/84.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 86,
+      "type": 1,
+      "width": 4,
+      "height": 7,
+      "charset": "0123456789:",
+      "asset": "14/86.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 88,
+      "type": 1,
+      "width": 9,
+      "height": 15,
+      "charset": "0123456789.",
+      "asset": "14/88.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 90,
+      "type": 1,
+      "width": 8,
+      "height": 11,
+      "charset": "0123456789:",
+      "asset": "14/90.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 92,
+      "type": 1,
+      "width": 3,
+      "height": 7,
+      "charset": "ap",
+      "asset": "14/92.bin",
+      "glyphCount": 2
+    },
+    {
+      "id": 94,
+      "type": 1,
+      "width": 7,
+      "height": 12,
+      "charset": "0123456789km.%",
+      "asset": "14/94.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 96,
+      "type": 1,
+      "width": 7,
+      "height": 13,
+      "charset": "0123456789",
+      "asset": "14/96.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 98,
+      "type": 1,
+      "width": 9,
+      "height": 15,
+      "charset": "0123456789",
+      "asset": "14/98.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 102,
+      "type": 1,
+      "width": 5,
+      "height": 7,
+      "charset": "0123456789",
+      "asset": "14/102.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 104,
+      "type": 1,
+      "width": 7,
+      "height": 13,
+      "charset": "0123456789",
+      "asset": "14/104.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 106,
+      "type": 1,
+      "width": 11,
+      "height": 23,
+      "charset": "0123456789",
+      "asset": "14/106.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 108,
+      "type": 1,
+      "width": 6,
+      "height": 7,
+      "charset": "0123456789",
+      "asset": "14/108.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 110,
+      "type": 1,
+      "width": 3,
+      "height": 7,
+      "charset": "0123456789cf-",
+      "asset": "14/110.bin",
+      "glyphCount": 12
+    },
+    {
+      "id": 112,
+      "type": 1,
+      "width": 7,
+      "height": 7,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/112.bin",
+      "glyphCount": 26
+    },
+    {
+      "id": 114,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ-',",
+      "asset": "14/114.bin",
+      "glyphCount": 29
+    },
+    {
+      "id": 118,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/118.bin",
+      "glyphCount": 36
+    },
+    {
+      "id": 120,
+      "type": 1,
+      "width": 7,
+      "height": 11,
+      "charset": "0123456789",
+      "asset": "14/120.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 122,
+      "type": 1,
+      "width": 4,
+      "height": 6,
+      "charset": "0123456789",
+      "asset": "14/122.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 124,
+      "type": 1,
+      "width": 3,
+      "height": 6,
+      "charset": "0123456789k",
+      "asset": "14/124.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 126,
+      "type": 1,
+      "width": 6,
+      "height": 8,
+      "charset": "0123456789:",
+      "asset": "14/126.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 128,
+      "type": 1,
+      "width": 11,
+      "height": 22,
+      "charset": "0123456789",
+      "asset": "14/128.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 130,
+      "type": 1,
+      "width": 9,
+      "height": 17,
+      "charset": "0123456789",
+      "asset": "14/130.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 132,
+      "type": 1,
+      "width": 5,
+      "height": 9,
+      "charset": "0123456789",
+      "asset": "14/132.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 134,
+      "type": 1,
+      "width": 6,
+      "height": 8,
+      "charset": "0123456789:",
+      "asset": "14/134.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 136,
+      "type": 1,
+      "width": 5,
+      "height": 8,
+      "charset": "0123456789",
+      "asset": "14/136.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 138,
+      "type": 1,
+      "width": 5,
+      "height": 11,
+      "charset": "0123456789",
+      "asset": "14/138.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 140,
+      "type": 1,
+      "width": 4,
+      "height": 7,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/140.bin",
+      "glyphCount": 26
+    },
+    {
+      "id": 142,
+      "type": 1,
+      "width": 5,
+      "height": 7,
+      "charset": "0123456789",
+      "asset": "14/142.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 144,
+      "type": 1,
+      "width": 5,
+      "height": 9,
+      "charset": "0123456789+-",
+      "asset": "14/144.bin",
+      "glyphCount": 12
+    },
+    {
+      "id": 146,
+      "type": 1,
+      "width": 8,
+      "height": 14,
+      "charset": "0123456789-",
+      "asset": "14/146.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 148,
+      "type": 1,
+      "width": 3,
+      "height": 5,
+      "charset": "0123456789cf-",
+      "asset": "14/148.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 150,
+      "type": 1,
+      "width": 7,
+      "height": 13,
+      "charset": "0123456789.",
+      "asset": "14/150.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 152,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "0123456789%+-km.",
+      "asset": "14/152.bin",
+      "glyphCount": 16
+    },
+    {
+      "id": 154,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "0123456789+-cf",
+      "asset": "14/154.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 156,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "0123456789+-cf",
+      "asset": "14/156.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 158,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/158.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 160,
+      "type": 1,
+      "width": 8,
+      "height": 16,
+      "charset": "0123456789km.$",
+      "asset": "14/160.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 162,
+      "type": 1,
+      "width": 6,
+      "height": 9,
+      "charset": "0123456789",
+      "asset": "14/162.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 164,
+      "type": 1,
+      "width": 5,
+      "height": 8,
+      "charset": "0123456789",
+      "asset": "14/164.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 166,
+      "type": 1,
+      "width": 7,
+      "height": 16,
+      "charset": "0123456789",
+      "asset": "14/166.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 168,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/168.bin",
+      "glyphCount": 26
+    },
+    {
+      "id": 170,
+      "type": 1,
+      "width": 9,
+      "height": 10,
+      "charset": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-/:;()$@\".,[]{}#%^*+=_\\|~&'",
+      "asset": "14/170.bin",
+      "glyphCount": 90
+    },
+    {
+      "id": 172,
+      "type": 1,
+      "width": 5,
+      "height": 9,
+      "charset": "0123456789:",
+      "asset": "14/172.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 174,
+      "type": 1,
+      "width": 5,
+      "height": 7,
+      "charset": "0123456789",
+      "asset": "14/174.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 178,
+      "type": 1,
+      "width": 10,
+      "height": 16,
+      "charset": "0123456789km",
+      "asset": "14/178.bin",
+      "glyphCount": 12
+    },
+    {
+      "id": 180,
+      "type": 1,
+      "width": 9,
+      "height": 13,
+      "charset": "0123456789",
+      "asset": "14/180.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 182,
+      "type": 1,
+      "width": 3,
+      "height": 6,
+      "charset": "0123456789-cf",
+      "asset": "14/182.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 184,
+      "type": 1,
+      "width": 12,
+      "height": 14,
+      "charset": "0123456789KMLIVEOFN.",
+      "asset": "14/184.bin",
+      "glyphCount": 20
+    },
+    {
+      "id": 186,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/186.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 188,
+      "type": 1,
+      "width": 5,
+      "height": 7,
+      "charset": "0123456789:apmET",
+      "asset": "14/188.bin",
+      "glyphCount": 16
+    },
+    {
+      "id": 190,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/190.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 192,
+      "type": 1,
+      "width": 5,
+      "height": 5,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/192.bin",
+      "glyphCount": 26
+    },
+    {
+      "id": 194,
+      "type": 1,
+      "width": 4,
+      "height": 7,
+      "charset": "0123456789-",
+      "asset": "14/194.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 196,
+      "type": 1,
+      "width": 4,
+      "height": 6,
+      "charset": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZkm.-+/:%cf",
+      "asset": "14/196.bin",
+      "glyphCount": 46
+    },
+    {
+      "id": 198,
+      "type": 1,
+      "width": 4,
+      "height": 5,
+      "charset": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZkm.-+/:%cf",
+      "asset": "14/198.bin",
+      "glyphCount": 46
+    },
+    {
+      "id": 200,
+      "type": 1,
+      "width": 3,
+      "height": 6,
+      "charset": "0123456789.+-%",
+      "asset": "14/200.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 202,
+      "type": 1,
+      "width": 3,
+      "height": 5,
+      "charset": "ap",
+      "asset": "14/202.bin",
+      "glyphCount": 2
+    },
+    {
+      "id": 204,
+      "type": 1,
+      "width": 4,
+      "height": 6,
+      "charset": "0123456789.-%mk",
+      "asset": "14/204.bin",
+      "glyphCount": 15
+    },
+    {
+      "id": 232,
+      "type": 1,
+      "width": 11,
+      "height": 20,
+      "charset": "0123456789:",
+      "asset": "14/232.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 234,
+      "type": 1,
+      "width": 24,
+      "height": 45,
+      "charset": "0123456789",
+      "asset": "14/234.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 236,
+      "type": 1,
+      "width": 64,
+      "height": 64,
+      "charset": "0123456789",
+      "asset": "14/236.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 240,
+      "type": 1,
+      "width": 36,
+      "height": 64,
+      "charset": "0123456789",
+      "asset": "14/240.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 242,
+      "type": 1,
+      "width": 23,
+      "height": 28,
+      "charset": "0123456789:",
+      "asset": "14/242.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 244,
+      "type": 1,
+      "width": 16,
+      "height": 15,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asset": "14/244.bin",
+      "glyphCount": 26
+    },
+    {
+      "id": 246,
+      "type": 1,
+      "width": 18,
+      "height": 22,
+      "charset": "0123456789.",
+      "asset": "14/246.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 248,
+      "type": 1,
+      "width": 11,
+      "height": 11,
+      "charset": "0123456789+-%ADEFHIMNORSTUWcf.",
+      "asset": "14/248.bin",
+      "glyphCount": 30
+    },
+    {
+      "id": 250,
+      "type": 1,
+      "width": 6,
+      "height": 11,
+      "charset": "0123456789-",
+      "asset": "14/250.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 252,
+      "type": 1,
+      "width": 4,
+      "height": 7,
+      "charset": "0123456789:",
+      "asset": "14/252.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 254,
+      "type": 1,
+      "width": 11,
+      "height": 14,
+      "charset": "0123456789-cf",
+      "asset": "14/254.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 270,
+      "type": 1,
+      "width": 12,
+      "height": 10,
+      "charset": "0123456789.+",
+      "asset": "14/270.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 302,
+      "type": 1,
+      "width": 10,
+      "height": 12,
+      "charset": "0123456789cf%-",
+      "asset": "14/302.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 304,
+      "type": 1,
+      "width": 11,
+      "height": 14,
+      "charset": "SunyClodRaiwFg",
+      "asset": "14/304.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 362,
+      "type": 1,
+      "width": 8,
+      "height": 16,
+      "charset": "0123456789.",
+      "asset": "14/362.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 364,
+      "type": 1,
+      "width": 5,
+      "height": 11,
+      "charset": "0123456789-",
+      "asset": "14/364.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 440,
+      "type": 1,
+      "width": 20,
+      "height": 35,
+      "charset": "0123456789cf-",
+      "asset": "14/440.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 442,
+      "type": 1,
+      "width": 16,
+      "height": 31,
+      "charset": "0123456789:",
+      "asset": "14/442.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 454,
+      "type": 1,
+      "width": 10,
+      "height": 10,
+      "charset": "MTWFSouehra",
+      "asset": "14/454.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 456,
+      "type": 1,
+      "width": 9,
+      "height": 11,
+      "charset": "JFMASONDanebrpyulgtcov",
+      "asset": "14/456.bin",
+      "glyphCount": 22
+    },
+    {
+      "id": 458,
+      "type": 1,
+      "width": 9,
+      "height": 8,
+      "charset": "0123456789-fc",
+      "asset": "14/458.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 460,
+      "type": 1,
+      "width": 7,
+      "height": 8,
+      "charset": "0123456789%",
+      "asset": "14/460.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 466,
+      "type": 1,
+      "width": 7,
+      "height": 15,
+      "charset": "0123456789-cf",
+      "asset": "14/466.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 474,
+      "type": 1,
+      "width": 7,
+      "height": 15,
+      "charset": "0123456789",
+      "asset": "14/474.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 484,
+      "type": 1,
+      "width": 12,
+      "height": 23,
+      "charset": "0123456789",
+      "asset": "14/484.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 492,
+      "type": 1,
+      "width": 12,
+      "height": 26,
+      "charset": "0123456789%",
+      "asset": "14/492.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 494,
+      "type": 1,
+      "width": 4,
+      "height": 6,
+      "charset": "SQUADFPOL/",
+      "asset": "14/494.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 508,
+      "type": 1,
+      "width": 7,
+      "height": 8,
+      "charset": "MTWFSONUEDHRIAP",
+      "asset": "14/508.bin",
+      "glyphCount": 15
+    },
+    {
+      "id": 512,
+      "type": 1,
+      "width": 7,
+      "height": 9,
+      "charset": "0123456789-cf",
+      "asset": "14/512.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 522,
+      "type": 1,
+      "width": 24,
+      "height": 32,
+      "charset": "0123456789-cf",
+      "asset": "14/522.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 532,
+      "type": 1,
+      "width": 7,
+      "height": 9,
+      "charset": "0123456789hm",
+      "asset": "14/532.bin",
+      "glyphCount": 12
+    },
+    {
+      "id": 536,
+      "type": 1,
+      "width": 16,
+      "height": 17,
+      "charset": "MONTUEWDHFRISA",
+      "asset": "14/536.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 538,
+      "type": 1,
+      "width": 54,
+      "height": 77,
+      "charset": "0123456789",
+      "asset": null
+    },
+    {
+      "id": 558,
+      "type": 1,
+      "width": 8,
+      "height": 11,
+      "charset": "0123456789:",
+      "asset": "14/558.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 564,
+      "type": 1,
+      "width": 8,
+      "height": 11,
+      "charset": "0123456789-cf",
+      "asset": "14/564.bin",
+      "glyphCount": 13
+    },
+    {
+      "id": 576,
+      "type": 1,
+      "width": 14,
+      "height": 22,
+      "charset": "0123456789",
+      "asset": "14/576.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 578,
+      "type": 1,
+      "width": 5,
+      "height": 6,
+      "charset": "0123456789/.:kmsh",
+      "asset": "14/578.bin",
+      "glyphCount": 17
+    },
+    {
+      "id": 582,
+      "type": 1,
+      "width": 10,
+      "height": 16,
+      "charset": "0123456789",
+      "asset": "14/582.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 584,
+      "type": 1,
+      "width": 7,
+      "height": 22,
+      "charset": "0123456789-.km",
+      "asset": "14/584.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 586,
+      "type": 1,
+      "width": 7,
+      "height": 10,
+      "charset": "0123456789-.km",
+      "asset": "14/586.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 588,
+      "type": 1,
+      "width": 4,
+      "height": 9,
+      "charset": "0123456789-",
+      "asset": "14/588.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 590,
+      "type": 0,
+      "width": 16,
+      "height": 16,
+      "charset": "",
+      "asset": "14/590.bin",
+      "glyphCount": 65536
+    },
+    {
+      "id": 592,
+      "type": 1,
+      "width": 6,
+      "height": 10,
+      "charset": "0123456789",
+      "asset": "14/592.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 602,
+      "type": 1,
+      "width": 13,
+      "height": 30,
+      "charset": "0123456789:",
+      "asset": "14/602.bin",
+      "glyphCount": 11
+    },
+    {
+      "id": 614,
+      "type": 1,
+      "width": 7,
+      "height": 8,
+      "charset": "ABCDEFGJLMNOPRSTUVY",
+      "asset": "14/614.bin",
+      "glyphCount": 19
+    },
+    {
+      "id": 616,
+      "type": 1,
+      "width": 5,
+      "height": 7,
+      "charset": "ADEFHIMNORSTU0123456789",
+      "asset": "14/616.bin",
+      "glyphCount": 23
+    },
+    {
+      "id": 620,
+      "type": 1,
+      "width": 25,
+      "height": 30,
+      "charset": "0123456789",
+      "asset": "14/620.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 642,
+      "type": 1,
+      "width": 26,
+      "height": 24,
+      "charset": "ABCDEFGHIJLMNOPRSTUVY",
+      "asset": "14/642.bin",
+      "glyphCount": 21
+    },
+    {
+      "id": 644,
+      "type": 1,
+      "width": 21,
+      "height": 29,
+      "charset": "0123456789",
+      "asset": "14/644.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 646,
+      "type": 1,
+      "width": 16,
+      "height": 13,
+      "charset": "SUNMOTEWDHRFIA",
+      "asset": "14/646.bin",
+      "glyphCount": 14
+    },
+    {
+      "id": 648,
+      "type": 1,
+      "width": 4,
+      "height": 7,
+      "charset": "0123456789",
+      "asset": "14/648.bin",
+      "glyphCount": 10
+    },
+    {
+      "id": 652,
+      "type": 1,
+      "width": 7,
+      "height": 7,
+      "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+      "asset": "14/652.bin",
+      "glyphCount": 36
+    }
+  ],
+  "types": [
+    {
+      "id": 0,
+      "name": "APP_ITEM_NAME2",
+      "label": "app单元项标题",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 1,
+      "name": "SECOND",
+      "label": "时间秒",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 2,
+      "name": "MIN",
+      "label": "时间分",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 3,
+      "name": "HOUR",
+      "label": "时间小时",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 4,
+      "name": "HOUR_MIN",
+      "label": "小时：分钟",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 5,
+      "name": "HOUR_MIN_SEC",
+      "label": "小时:分钟:钞",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 6,
+      "name": "ENG_WEEK",
+      "label": "星期英文",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 7,
+      "name": "YEAR",
+      "label": "年 （数字）",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 8,
+      "name": "DAY",
+      "label": "日（数字）",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 9,
+      "name": "MON",
+      "label": "月（数字）",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 10,
+      "name": "DIVOOM_HOT16",
+      "label": "推荐图库16",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 11,
+      "name": "DIVOOM_HOT32",
+      "label": "推荐图库32",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 12,
+      "name": "CHINA_WEEK",
+      "label": "星期中文",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 13,
+      "name": "NET_PIC",
+      "label": "网络图库",
+      "kind": "image",
+      "implemented": true,
+      "slot": 29
+    },
+    {
+      "id": 14,
+      "name": "APP_PIC_DATA",
+      "label": "app图片加数据",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 15,
+      "name": "TIME_AM_PM",
+      "label": "此标记只有在１２小时制才能显示,上下午标记",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 16,
+      "name": "APP_ITEM_DATA1",
+      "label": "app单元项数据",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 17,
+      "name": "APP_ITEM_NAME1",
+      "label": "app单元项标题",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 18,
+      "name": "WEATHER_GIF16",
+      "label": "天气16的图",
+      "kind": "image",
+      "implemented": true,
+      "slot": 11
+    },
+    {
+      "id": 19,
+      "name": "NOISE",
+      "label": "噪音",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 20,
+      "name": "CHINA_DAY",
+      "label": "农历日 天干地支",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 21,
+      "name": "CHINA_YEAR",
+      "label": "农历年 天干地支",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 22,
+      "name": "CHINA_MON",
+      "label": "农历月 天干地支",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 23,
+      "name": "CHINA_JIEQI",
+      "label": "农历节气",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 24,
+      "name": "CHINA_GOOD",
+      "label": "农历宜做",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 25,
+      "name": "CHINA_BAD",
+      "label": "农历忌",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 26,
+      "name": "CHINA_CONST",
+      "label": "星座",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 27,
+      "name": "ENG_MON",
+      "label": "英文",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 28,
+      "name": "CHINA_MON_2",
+      "label": "农历月(正月，腊月)",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 29,
+      "name": "CHINA_DAY_2",
+      "label": "农历日(初一，十五)",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 30,
+      "name": "CHINA_YEAR_2",
+      "label": "农历年(牛年)",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 31,
+      "name": "ENG_WEEK_ALL",
+      "label": "星期英文(全字母)",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 32,
+      "name": "TEMP_DIGIT",
+      "label": "温度数字显示",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 33,
+      "name": "NOISE_DIGIT",
+      "label": "噪音数字显示",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 34,
+      "name": "NOISE_IMAGE",
+      "label": "噪音图像显示",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 35,
+      "name": "APP_TITLE",
+      "label": "app显示主题,人名或者文章标题",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 36,
+      "name": "MON_YEAR",
+      "label": "月－年（数字）",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 37,
+      "name": "ENG_WEEK_THREE",
+      "label": "星期英文三个字母缩写)",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 38,
+      "name": "APP_ITEM_DATA2",
+      "label": "app单元项数据",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 39,
+      "name": "ENG_MONTH_DOT_DAY",
+      "label": "英文月点数字日",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 40,
+      "name": "APP_ITEM_DATA3",
+      "label": "app单元项数据",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 41,
+      "name": "APP_ITEM_DATA4",
+      "label": "app单元项数据",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 42,
+      "name": "APP_CON_DATA",
+      "label": "app显示数据轮播",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 43,
+      "name": "APP_ITEM_NAME3",
+      "label": "app单元项标题暂时不会使用",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 45,
+      "name": "APP_PICTRUE",
+      "label": "app显示图片信息",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 46,
+      "name": "LEFT16_PICTRUE",
+      "label": "显示图片信息 对应config里面的LeftPic",
+      "kind": "image",
+      "implemented": true,
+      "slot": 0
+    },
+    {
+      "id": 47,
+      "name": "RIGHT16_PICTRUE",
+      "label": "显示图片信息",
+      "kind": "image",
+      "implemented": true,
+      "slot": 1
+    },
+    {
+      "id": 48,
+      "name": "MID32_PICTRUE",
+      "label": "显示图片３２信息",
+      "kind": "image",
+      "implemented": true,
+      "slot": 2
+    },
+    {
+      "id": 49,
+      "name": "TEXT_MESSAGE",
+      "label": "文字提醒框",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 50,
+      "name": "EQ_EFFECT",
+      "label": "EQ效果",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 51,
+      "name": "COUNT_DOWN_DAY",
+      "label": "倒计时天数据显示",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 52,
+      "name": "GAME_LEVEL",
+      "label": "游戏等级显示",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 53,
+      "name": "DATE_WEEK_YEAR",
+      "label": "数字日期-三位英文月份-年份",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 54,
+      "name": "WEATHER_WORD",
+      "label": "天气文字",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 55,
+      "name": "WEATHER_GIF32",
+      "label": "天气32的图",
+      "kind": "image",
+      "implemented": true,
+      "slot": 10
+    },
+    {
+      "id": 56,
+      "name": "MUL_TEXT_MESSAGE",
+      "label": "多行文字提醒框",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 57,
+      "name": "HOUR_IMAGE",
+      "label": "时间小时图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 3
+    },
+    {
+      "id": 58,
+      "name": "MIN_IMAGE",
+      "label": "时间分钟图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 4
+    },
+    {
+      "id": 59,
+      "name": "HOUR_DECADE_IMAGE",
+      "label": "时间小时十位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 5
+    },
+    {
+      "id": 60,
+      "name": "HOUR_UNIT_IMAGE",
+      "label": "时间小时个位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 6
+    },
+    {
+      "id": 61,
+      "name": "MIN_DECADE_IMAGE",
+      "label": "时间分钟十位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 7
+    },
+    {
+      "id": 62,
+      "name": "MIN_UNIT_IMAGE",
+      "label": "时间分钟个位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 8
+    },
+    {
+      "id": 63,
+      "name": "WEATHER_GIF64",
+      "label": "天气64的图",
+      "kind": "image",
+      "implemented": true,
+      "slot": 9
+    },
+    {
+      "id": 64,
+      "name": "WEATHER_GIF8",
+      "label": "天气8的图",
+      "kind": "image",
+      "implemented": true,
+      "slot": 12
+    },
+    {
+      "id": 65,
+      "name": "STOCK_LINE",
+      "label": "股票曲线",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 66,
+      "name": "WEEK_GIF",
+      "label": "星期用图形表示",
+      "kind": "image",
+      "implemented": true,
+      "slot": 13
+    },
+    {
+      "id": 67,
+      "name": "HOUR_ACTIVE_GIF",
+      "label": "整点报时",
+      "kind": "image",
+      "implemented": true,
+      "slot": 14
+    },
+    {
+      "id": 68,
+      "name": "SECOND_GIF",
+      "label": "时间秒图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 16
+    },
+    {
+      "id": 69,
+      "name": "MON_DECADE_IMAGE",
+      "label": "时间月十位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 17
+    },
+    {
+      "id": 70,
+      "name": "MON_UNIT_IMAGE",
+      "label": "时间月个位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 18
+    },
+    {
+      "id": 71,
+      "name": "MDAY_DECADE_IMAGE",
+      "label": "时间日十位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 19
+    },
+    {
+      "id": 72,
+      "name": "MDAY_UNIT_IMAGE",
+      "label": "时间日个位图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 20
+    },
+    {
+      "id": 73,
+      "name": "AM_PM_IMAGE",
+      "label": "ＡＭ-ＰＭ显示图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 21
+    },
+    {
+      "id": 74,
+      "name": "WIFI_SIGNAL_IMAGE",
+      "label": "wifi信号强度",
+      "kind": "image",
+      "implemented": true,
+      "slot": 22
+    },
+    {
+      "id": 75,
+      "name": "SINGLE_WORLD_TIME_HOUR",
+      "label": "某个世界时间小时",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 76,
+      "name": "SINGLE_WORLD_TIME_MIN",
+      "label": "某个世界时间分钟",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 77,
+      "name": "SINGLE_WORLD_TIME_CITY",
+      "label": "某个世界时间城市名",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 78,
+      "name": "DIVOOM_USER_HEAD_IMG",
+      "label": "用户头像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 23
+    },
+    {
+      "id": 79,
+      "name": "MON_ALL_IMAGE",
+      "label": "日期月的图像",
+      "kind": "image",
+      "implemented": true,
+      "slot": 24
+    },
+    {
+      "id": 80,
+      "name": "TOMMOROW_WEEK_TWO",
+      "label": "明天的星期二英文字母",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 81,
+      "name": "TOMMOROW_WEATHER",
+      "label": "明天的天气",
+      "kind": "image",
+      "implemented": true,
+      "slot": 25
+    },
+    {
+      "id": 82,
+      "name": "TOMMOROW_MAX_TEMP",
+      "label": "明天的最高气温",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 83,
+      "name": "TOMMOROW_MIN_TEMP",
+      "label": "明天的最低气温",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 84,
+      "name": "AFTER_TOM_WEEK_TWO",
+      "label": "后天星期两字母",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 85,
+      "name": "AFTER_TOM_WEATHER",
+      "label": "后天的天气",
+      "kind": "image",
+      "implemented": true,
+      "slot": 26
+    },
+    {
+      "id": 86,
+      "name": "AFTER_TOM_MAX_TEMP",
+      "label": "后天最高温度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 87,
+      "name": "AFTER_TOM_MIN_TEMP",
+      "label": "后天最低温度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 88,
+      "name": "THREE_DAY_WEEK_TWO",
+      "label": "大后天星期两字母",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 89,
+      "name": "THREE_DAY_WEATHER",
+      "label": "大后天的天气",
+      "kind": "image",
+      "implemented": true,
+      "slot": 27
+    },
+    {
+      "id": 90,
+      "name": "THREE_DAY_MAX_TEMP",
+      "label": "大后天最高温度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 91,
+      "name": "THREE_DAY_MIN_TEMP",
+      "label": "大后天最低温度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 92,
+      "name": "FOUR_DAY_WEEK_TWO",
+      "label": "后后天星期两字母",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 93,
+      "name": "FOUR_DAY_WEATHER",
+      "label": "后后天的天气",
+      "kind": "image",
+      "implemented": true,
+      "slot": 28
+    },
+    {
+      "id": 94,
+      "name": "FOUR_DAY_MIN_TEMP",
+      "label": "后后天的最低温度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 95,
+      "name": "FOUR_DAY_MAX_TEMP",
+      "label": "后后天的最高温度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 96,
+      "name": "TODAY_MAX_TEMP",
+      "label": "当天最高气温",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 97,
+      "name": "TODAY_MIN_TEMP",
+      "label": "当天最低气温",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 98,
+      "name": "SPOTIFY_EQ_INFO",
+      "label": "spotify音乐ＥＱ",
+      "kind": "image",
+      "implemented": true,
+      "slot": 30
+    },
+    {
+      "id": 99,
+      "name": "APP_ITEM_DATA5",
+      "label": "app单元项数据",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 100,
+      "name": "APP_ITEM_DATA6",
+      "label": "app单元项数据",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 101,
+      "name": "CHINA_Y_M_D_S",
+      "label": "农历年月日生肖",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 102,
+      "name": "CHINA_Y_J_INFO",
+      "label": "农历宜忌混合",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 103,
+      "name": "CHINA_M_D_S",
+      "label": "农历月日",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 104,
+      "name": "RSS_NEWS_INFO",
+      "label": "RSS新闻显示",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 105,
+      "name": "DAY_NIGHT_FLAG",
+      "label": "白天黑夜模式",
+      "kind": "image",
+      "implemented": true,
+      "slot": 31
+    },
+    {
+      "id": 106,
+      "name": "SMALL_EQ_EFFECT",
+      "label": "小区域EQ效果",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 107,
+      "name": "HOUR_ACTIVE_GIF_NO_TIME",
+      "label": "整点报时, 不显示时间",
+      "kind": "image",
+      "implemented": true,
+      "slot": 32
+    },
+    {
+      "id": 108,
+      "name": "FIVE_MIN_ACTIVE_GIF",
+      "label": "五分钟间隔显示",
+      "kind": "image",
+      "implemented": true,
+      "slot": 33
+    },
+    {
+      "id": 109,
+      "name": "NEW_YEAR_COUNT_DOWN_DAY",
+      "label": "新年倒计时显示",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 110,
+      "name": "QR_CODE_PIC",
+      "label": "二维码显示",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 111,
+      "name": "WEATHER_LOCAL_GIF",
+      "label": "本地天气GIF",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 112,
+      "name": "APP_ITEM_DATA7",
+      "label": "app单元项数据7",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 113,
+      "name": "APP_ITEM_DATA8",
+      "label": "app单元项数据8",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 114,
+      "name": "APP_ITEM_DATA9",
+      "label": "app单元项数据9",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 115,
+      "name": "APP_ITEM_DATA10",
+      "label": "app单元项数据10",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 116,
+      "name": "APP_ITEM_DATA11",
+      "label": "app单元项数据11",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 117,
+      "name": "APP_ITEM_DATA12",
+      "label": "app单元项数据12",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 118,
+      "name": "APP_NET_DATA1",
+      "label": "app网络数据1",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 119,
+      "name": "APP_NET_DATA2",
+      "label": "app网络数据2",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 120,
+      "name": "APP_NET_DATA3",
+      "label": "app网络数据3",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 121,
+      "name": "APP_NET_DATA4",
+      "label": "app网络数据4",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 122,
+      "name": "APP_NET_DATA5",
+      "label": "app网络数据5",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 123,
+      "name": "APP_NET_DATA6",
+      "label": "app网络数据6",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 124,
+      "name": "WEATHER_GIF_CUSTOM",
+      "label": "用户天气表盘",
+      "kind": "image",
+      "implemented": true,
+      "slot": 34
+    },
+    {
+      "id": 147,
+      "name": "WIND_SPEED",
+      "label": "风速",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 148,
+      "name": "VISIBILITY",
+      "label": "可见度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 149,
+      "name": "NOISE_HUMI_OUT",
+      "label": "室外湿度",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 150,
+      "name": "APP_PICTRUE2",
+      "label": "app显示图片信息2",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 151,
+      "name": "APP_PICTRUE3",
+      "label": "app显示图片信息3",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 152,
+      "name": "APP_PICTRUE4",
+      "label": "app显示图片信息4",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 153,
+      "name": "YEAR_MON_DAY",
+      "label": "年/月/日",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 154,
+      "name": "NET_TEXT_MESSAGE",
+      "label": "用户网络数据",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 155,
+      "name": "USER_TEXT_MESSAGE",
+      "label": "用户自定义数据",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 156,
+      "name": "MON_DAY",
+      "label": "月/日",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 157,
+      "name": "TODAY_LOWEST_TEMP_TO_HIGHEST_TEMP",
+      "label": "当日最低温度到最高温度 12C-23C",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 158,
+      "name": "YEAR_MONTH_ACRONYM",
+      "label": "年.月英文缩写",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 159,
+      "name": "DAY_WEEK_ACRONYM",
+      "label": "日数字.星期大写缩写",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 171,
+      "name": "WEEK_GIF_CUSTOM",
+      "label": "用户星期显示",
+      "kind": "image",
+      "implemented": true,
+      "slot": 35
+    },
+    {
+      "id": 172,
+      "name": "TEMP_PIC",
+      "label": "摄氏度/华氏度图片",
+      "kind": "image",
+      "implemented": false
+    },
+    {
+      "id": 173,
+      "name": "NET2_PIC",
+      "label": "网络图库2",
+      "kind": "image",
+      "implemented": true,
+      "slot": 36
+    },
+    {
+      "id": 174,
+      "name": "NET3_PIC",
+      "label": "网络图库3",
+      "kind": "image",
+      "implemented": true,
+      "slot": 37
+    },
+    {
+      "id": 175,
+      "name": "NET4_PIC",
+      "label": "网络图库4",
+      "kind": "image",
+      "implemented": true,
+      "slot": 38
+    },
+    {
+      "id": 176,
+      "name": "SUNRISE_TIME",
+      "label": "Sunrise时间",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 177,
+      "name": "SUNSET_TIME",
+      "label": "SunSet时间",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 178,
+      "name": "CALENDAR_EVENT_NAME",
+      "label": "日历活动标题",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 179,
+      "name": "CALENDAR_EVENT_TIME",
+      "label": "日历活动时间",
+      "kind": "text",
+      "implemented": false
+    },
+    {
+      "id": 191,
+      "name": "TIDAL_MOMENT",
+      "label": "潮汐曲线",
+      "kind": "image",
+      "implemented": true
+    },
+    {
+      "id": 202,
+      "name": "HALLOW_DAY",
+      "label": "万圣节倒计时",
+      "kind": "text",
+      "implemented": true
+    },
+    {
+      "id": 203,
+      "name": "CHRISTMAS_DAY",
+      "label": "圣诞节倒计时",
+      "kind": "text",
+      "implemented": true
+    }
+  ],
+  "templates": [
+    {
+      "id": 625,
+      "config": "clock/625.cfg",
+      "background": "8/625.bin",
+      "images": {}
+    },
+    {
+      "id": 212,
+      "config": "clock/212.cfg",
+      "background": "8/212.bin",
+      "images": {}
+    },
+    {
+      "id": 144,
+      "config": "clock/144.cfg",
+      "background": "8/144.bin",
+      "images": {
+        "5": "22/18437.bin",
+        "6": "22/18438.bin",
+        "7": "22/18439.bin",
+        "8": "22/18440.bin"
+      }
+    },
+    {
+      "id": 122,
+      "config": "clock/122.cfg",
+      "background": "8/122.bin",
+      "images": {
+        "3": "22/15619.bin",
+        "4": "22/15620.bin"
+      }
+    },
+    {
+      "id": 128,
+      "config": "clock/128.cfg",
+      "background": "8/128.bin",
+      "images": {
+        "3": "22/16387.bin",
+        "4": "22/16388.bin",
+        "14": "22/16398.bin"
+      }
+    },
+    {
+      "id": 126,
+      "config": "clock/126.cfg",
+      "background": "8/126.bin",
+      "images": {
+        "3": "22/16131.bin",
+        "4": "22/16132.bin"
+      }
+    },
+    {
+      "id": 132,
+      "config": "clock/132.cfg",
+      "background": "8/132.bin",
+      "images": {}
+    },
+    {
+      "id": 108,
+      "config": "clock/108.cfg",
+      "background": "8/108.bin",
+      "images": {}
+    },
+    {
+      "id": 178,
+      "config": "clock/178.cfg",
+      "background": "8/178.bin",
+      "images": {
+        "5": "22/22789.bin",
+        "6": "22/22790.bin",
+        "7": "22/22791.bin",
+        "8": "22/22792.bin",
+        "13": "22/22797.bin",
+        "19": "22/22803.bin",
+        "20": "22/22804.bin",
+        "24": "22/22808.bin"
+      }
+    }
+  ]
+}

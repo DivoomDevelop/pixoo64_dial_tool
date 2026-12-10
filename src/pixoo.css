@@ -1,0 +1,79 @@
+#watchface-canvas,
+.local-watch-thumb img,
+.template-thumb-preview img,
+.resource-preview img {
+  image-rendering: pixelated;
+}
+
+#watchface-canvas {
+  box-sizing: content-box;
+  flex: 0 0 auto;
+  touch-action: none;
+}
+
+#clock-id-input {
+  width: 98px;
+  min-height: 34px;
+}
+
+#btn-lan-create-on-device:disabled,
+#btn-lan-share-watchface:disabled {
+  border-color: var(--line);
+  background: var(--bg-soft);
+  color: var(--muted);
+  opacity: 1;
+}
+
+#workspace-status {
+  min-width: 0;
+  max-width: 40vw;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#workspace-status.workspace-error { color: #a82d1f; }
+.template-thumb-preview img { width: 100%; height: 100%; object-fit: cover; }
+.local-watch-thumb img { object-fit: contain; }
+.editor-field input,
+.editor-field select { min-width: 0; width: 100%; }
+
+#lan-device-ip { width: 120px; }
+#lan-hardware { width: 68px; }
+#lan-token { width: 105px; }
+#lan-device-switch span,
+#lan-manual-ip span,
+#lan-hardware-switch span,
+#lan-token-switch span { white-space: nowrap; }
+
+.editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editor-grid > .disp-picker-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px;
+}
+.font-charset,
+.asset-frame-rule {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.asset-frame-warning { color: #a82d1f; }
+.layout-mode-local .preview-stage { justify-content: safe center; }
+
+@media (min-width: 1101px) {
+  .layout-mode-local.layout {
+    grid-template-columns: minmax(280px, 330px) minmax(0, 1fr) clamp(350px, 26vw, 380px);
+    overflow: hidden;
+  }
+  .layout-mode-local.layout .center-panel { min-height: 0; }
+}
+
+@media (max-width: 720px) {
+  .editor-grid > .disp-picker-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+#item-editor .color-picker-row > .color-picker { width: 36px; }
+#pixoo-device-dialog .lan-dialog-field > input { width: 100%; }
+#topbar-shell-local-only { min-width: 0; }
