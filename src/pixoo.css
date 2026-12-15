@@ -5,10 +5,65 @@
   image-rendering: pixelated;
 }
 
+#preview-surface {
+  position: relative;
+  flex: 0 0 auto;
+  margin: auto;
+  touch-action: none;
+  user-select: none;
+}
+
 #watchface-canvas {
   box-sizing: content-box;
-  flex: 0 0 auto;
-  touch-action: none;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 1px; /* Exclude the canvas border. */
+  overflow: clip;
+  overflow-clip-margin: 16px;
+  pointer-events: none;
+}
+
+#item-selection {
+  position: absolute;
+  outline: 1px solid #ff693c;
+  box-shadow: 0 0 0 2px #0009;
+  pointer-events: auto;
+  cursor: move;
+}
+
+#item-selection::before,
+#item-selection [data-handle] {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  padding: 2px;
+}
+
+#item-selection [data-handle]::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: white;
+  border: 1px solid #ff693c;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #0009;
+}
+
+/* Keep the center draggable even on tiny elements at minimum zoom. */
+#item-selection [data-handle*="w"] { left: min(-3px, 50% - 12px); }
+#item-selection [data-handle*="e"] { left: max(100% + 3px, 50% + 12px); }
+#item-selection [data-handle*="n"] { top: min(-3px, 50% - 12px); }
+#item-selection [data-handle*="s"] { top: max(100% + 3px, 50% + 12px); }
+
+#item-selection [data-handle]:hover::before {
+  background: #ff693c;
+  border-color: white;
 }
 
 #clock-id-input {

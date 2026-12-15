@@ -1,4 +1,5 @@
-const { app, BrowserWindow, ipcMain, net, protocol } = require("electron");
+const { app, BrowserWindow, ipcMain, net, protocol, shell } = require("electron");
+const { checkUpdate } = require("./updates.cjs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { discoverDevices, pathForAsset, sendPreview, selectClock } = require("./pixooLan.cjs");
@@ -24,6 +25,15 @@ app.whenReady().then(() => {
     if (event.senderFrame?.url !== appUrl) throw new Error("PIXOO64 operations must be run from the editor.");
     return action();
   }
+  let releaseUrl;
+  ipcMain.handle("pixoo64:check-update", event => editor(event, async () => {
+    const update = await checkUpdate(app.getVersion(), net.fetch.bind(net));
+    releaseUrl = update?.releaseUrl;
+    return update;
+  }));
+  ipcMain.handle("pixoo64:open-release", event => editor(event, () => {
+    if (releaseUrl) return shell.openExternal(releaseUrl);
+  }));
   function owner(deviceId) {
     if (!discovered.has(deviceId)) throw new Error("请刷新设备列表并选择 PIXOO64 / Discover and select a PIXOO64");
     return deviceId;

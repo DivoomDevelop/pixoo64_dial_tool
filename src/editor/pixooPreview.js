@@ -186,7 +186,7 @@ function drawPart(ctx, item, part, date, elapsed, twelveHour) {
   }
 }
 
-export function previewScene(canvas, design, prepared, date, elapsed, selection = -1, english = false, twelveHour = false) {
+export function previewScene(canvas, design, prepared, date, elapsed, english = false, twelveHour = false) {
   const ctx = canvas.getContext("2d");
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = "#000";
@@ -203,12 +203,6 @@ export function previewScene(canvas, design, prepared, date, elapsed, selection 
       if (loaded) drawText(ctx, item, loaded.font, loaded.data, item.previewText || textValue(item, date, design.config, english, twelveHour), elapsed);
     }
   });
-  const current = items[selection];
-  if (current) {
-    ctx.strokeStyle = "#ff693c";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(current.x + 0.5, current.y + 0.5, Math.max(0, current.w - 1), Math.max(0, current.h - 1));
-  }
 }
 
 export function createPreviewLoader(catalog) {

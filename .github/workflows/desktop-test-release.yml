@@ -22,7 +22,7 @@ jobs:
           - platform: windows
             arch: x64
             runner: windows-latest
-            artifact: '*-win-x64-setup.exe'
+            artifact: '*-win-x64-*.exe'
           - platform: macos
             arch: arm64
             runner: macos-15
@@ -43,7 +43,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          npm run desktop:make:win
+          npx electron-builder --version
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npx electron-builder --win nsis portable --x64 --publish never '-c.electronDist=node_modules/electron/dist'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node scripts/smoke-packaged.cjs 'out/win-unpacked/PIXOO64 Watchface Editor.exe'
       - name: Build and verify macOS disk image
@@ -98,13 +101,15 @@ jobs:
           version=$(node -p 'require("./package.json").version')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           prefix="PIXOO64-Watchface-Editor-$version"
-          files=("$prefix-win-x64-setup.exe" "$prefix-mac-arm64.dmg" "$prefix-mac-x64.dmg")
+          files=("$prefix-win-x64-setup.exe" "$prefix-win-x64-portable.exe" "$prefix-mac-arm64.dmg" "$prefix-mac-x64.dmg")
           cd release-assets
           sha256sum "${files[@]}" > SHA256SUMS.txt
           cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
           Test installers for the PIXOO64 64×64 watchface editor. The packages include offline templates and device fonts.
 
-          - Windows x64 uses `win-x64-setup.exe`. The installer is unsigned.
+          - Drag selected elements to move them and use the eight handles to resize them.
+          - The desktop editor checks GitHub for updates at startup and on demand.
+          - Windows x64 includes an installer and a portable executable. Both are unsigned.
           - Apple silicon uses `mac-arm64.dmg` and Intel Macs use `mac-x64.dmg`. Both apps are ad-hoc signed and are distributed without Apple notarization.
           - Use `SHA256SUMS.txt` to verify the downloads.
           NOTES

@@ -36,7 +36,7 @@ Packages are written to `out/`. The LAN and online workflows are available in th
 ## Edit and export a watchface
 
 1. Open **My Designs** to create, copy, or import a watchface. **Templates** includes watchfaces 625, 212, 144, 122, 128, 126, 132, 108, and 178.
-2. Select an element in the list or on the canvas. Drag it to change its position. The font selector shows the characters supported by the selected firmware font. Image elements show their applicable asset limits. Dynamic weather, network, and sensor elements use sample values or existing local images in the editor.
+2. Select an element in the list or on the canvas. Drag inside the selection to move it. Drag a side handle to change the width or height, or a corner handle to change both. For text, resizing changes the text box and keeps the selected firmware font. The font selector shows the supported characters. Image elements show their applicable asset limits. Dynamic weather, network, and sensor elements use sample values or existing local images in the editor.
 3. In **About**, set the ClockId and export the configuration or a ZIP package. The CFG uses the device's native comma-separated `ItemList` records. The ZIP includes the configuration and its assets and can be reimported into the editor.
 
 ## Preview on a PIXOO64

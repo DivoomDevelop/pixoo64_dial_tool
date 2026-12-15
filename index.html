@@ -38,9 +38,15 @@
         <select id="select-lang"></select>
       </label>
       <button id="btn-about" type="button" class="btn-ghost btn-about"></button>
+      <button id="desktop-update-check" type="button" class="btn-ghost" hidden></button>
 
     </div>
   </header>
+  <section id="desktop-update-banner" class="desktop-update-banner" hidden>
+    <p id="desktop-update-status" role="status"></p>
+    <button id="desktop-update-open" type="button" hidden></button>
+    <button id="desktop-update-dismiss" type="button" class="btn-ghost"></button>
+  </section>
 
   <main class="layout layout-mode-local" id="main-layout">
     <aside class="panel left-panel" id="panel-local-shell">
@@ -158,7 +164,12 @@
         <div id="browse-template-toolbar-hint" class="browse-template-toolbar-hint" hidden></div>
       </div>
       <div id="preview-stage" class="preview-stage">
-        <canvas id="watchface-canvas" width="64" height="64"></canvas>
+        <div id="preview-surface">
+          <canvas id="watchface-canvas" width="64" height="64"></canvas>
+          <div class="preview-overlay" aria-hidden="true">
+            <div id="item-selection" hidden></div>
+          </div>
+        </div>
       </div>
       <div class="legend shell-local-only">
         <span id="legend-image" class="legend-chip image">图片/网络元素占位</span>
@@ -328,7 +339,7 @@
   <dialog id="about-dialog" class="lan-dialog about-dialog" aria-labelledby="about-title">
     <h3 id="about-title" class="lan-dialog-title"></h3>
     <p id="about-intro" class="lan-dialog-body"></p>
-    <p id="about-version-line" class="hint about-version-line">0.1.12</p>
+    <p id="about-version-line" class="hint about-version-line"></p>
     <label class="lan-dialog-field" for="clock-id-input">
       <span>ClockId</span>
       <input id="clock-id-input" type="number" min="1" max="16777215" step="1" />

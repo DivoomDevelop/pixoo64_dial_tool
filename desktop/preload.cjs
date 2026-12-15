@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("pixoo64", {
+  checkUpdate: () => ipcRenderer.invoke("pixoo64:check-update"),
+  openRelease: () => ipcRenderer.invoke("pixoo64:open-release"),
   discover: () => ipcRenderer.invoke("pixoo64:discover"),
   onlineClocks: (deviceId) => ipcRenderer.invoke("pixoo64:online-clocks", deviceId),
   reviewHistory: (deviceId, clockId) => ipcRenderer.invoke("pixoo64:review-history", deviceId, clockId),

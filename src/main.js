@@ -1,5 +1,7 @@
 import "./styles.css";
 import "./pixoo.css";
+import { version as editorVersion } from "../package.json";
+import { setupUpdates } from "./updateUi.js";
 import {
   BUNDLED_STARTER_WATCHFACE_ID, getLastActiveId, initializeWatchfacesStore, listWatchfaces,
   newWatchfaceId, removeWatchface, setLastActiveId, upsert
@@ -14,6 +16,7 @@ import {
 import { decodePixooImage } from "./editor/pixooImage.js";
 import { imageFrameRule, imageMinimumSize } from "./editor/pixooImageRules.js";
 import { createPreviewLoader, previewScene } from "./editor/pixooPreview.js";
+import { transformItem } from "./editor/pixooTransform.js";
 import { getBytes, jsonBytes, makeArchive, openDesignFiles } from "./editor/pixooPackage.js";
 import { createOnlineUi } from "./editor/pixooOnlineUi.js";
 import { renderPixooRequestHelp } from "./editor/pixooRequestHelp.js";
@@ -24,6 +27,8 @@ import { displayNamesEn } from "./i18n/astro.js";
 const el = (id) => document.getElementById(id);
 const canvas = el("watchface-canvas");
 const stage = el("preview-stage");
+const surface = el("preview-surface");
+const selectionBox = el("item-selection");
 let twelveHour = localStorage.getItem("pixoo64-hours") === "12";
 const button = (label, action, className = "btn-ghost") => {
   const node = document.createElement("button");
@@ -103,10 +108,15 @@ function renderDeviceList() {
   select.value = devices.some((device) => device.ip === active) ? active : "";
 }
 
+const renderUpdates = setupUpdates(el, getLocaleCode);
+
 function applyLanguage() {
   document.documentElement.lang = getLocaleCode();
   for (const [id, key] of Object.entries(editorLabels)) el(id).textContent = t(key);
+  el("app-title").textContent += " v" + editorVersion;
+  el("about-version-line").textContent = "v" + editorVersion;
   document.title = el("app-title").textContent;
+  renderUpdates();
   el("app-mode-strip").setAttribute("aria-label", t("ui.aria.appModeTabs"));
   el("txt-request-url").placeholder = "https://example.com/watchface.json · localrequest";
   el("select-lang").value = getLanguage();
@@ -159,9 +169,20 @@ function applySize() {
   canvas.style.height = size + "px";
 }
 
-function redraw() {
+function drawCanvas() {
   previewScene(canvas, design, prepared, new Date(), performance.now() - previewStart,
-    mode === "local" ? selection : -1, !getLocaleCode().startsWith("zh"), twelveHour);
+    !getLocaleCode().startsWith("zh"), twelveHour);
+}
+
+function redraw() {
+  drawCanvas();
+  const item = mode === "local" && design?.config.ItemList[selection];
+  selectionBox.hidden = !item || item.w <= 0 || item.h <= 0;
+  if (selectionBox.hidden) return;
+  const percent = value => value / SCREEN_SIZE * 100 + "%";
+  Object.assign(selectionBox.style, {
+    left: percent(item.x), top: percent(item.y), width: percent(item.w), height: percent(item.h)
+  });
 }
 
 async function prepare() {
@@ -302,7 +323,7 @@ function askName(title, initial) {
 function snapshot(row = design, scene = prepared) {
   const copy = document.createElement("canvas");
   copy.width = copy.height = SCREEN_SIZE;
-  previewScene(copy, row, scene, new Date(), performance.now() - previewStart, -1, !getLocaleCode().startsWith("zh"), twelveHour);
+  previewScene(copy, row, scene, new Date(), performance.now() - previewStart, !getLocaleCode().startsWith("zh"), twelveHour);
   return copy;
 }
 
@@ -1184,6 +1205,12 @@ function bind() {
   });
   new ResizeObserver(applySize).observe(stage);
 
+  for (const direction of ["nw", "n", "ne", "e", "se", "s", "sw", "w"]) {
+    const handle = document.createElement("span");
+    handle.dataset.handle = direction;
+    handle.style.cursor = direction + "-resize";
+    selectionBox.append(handle);
+  }
   const pointer = (event) => {
     const box = canvas.getBoundingClientRect();
     return {
@@ -1191,38 +1218,42 @@ function bind() {
       y: (event.clientY - box.top - canvas.clientTop) / canvas.clientHeight * SCREEN_SIZE
     };
   };
-  canvas.addEventListener("pointerdown", (event) => {
-    if (mode !== "local" || !design || event.button !== 0) return;
+  surface.addEventListener("pointerdown", (event) => {
+    if (mode !== "local" || !design || drag || event.button !== 0) return;
     const origin = pointer(event);
     const items = design.config.ItemList;
-    const index = items.findLastIndex(({ x, y, w, h }) => origin.x >= x && origin.x < x + w && origin.y >= y && origin.y < y + h);
-    selectItem(index);
-    if (index >= 0) {
-      const item = items[index];
-      drag = { origin, item, x: item.x, y: item.y, pointerId: event.pointerId };
-      canvas.setPointerCapture(event.pointerId);
+    if (!selectionBox.contains(event.target)) {
+      selectItem(items.findLastIndex(({ x, y, w, h }) =>
+        origin.x >= x && origin.x < x + w && origin.y >= y && origin.y < y + h));
     }
+    const item = items[selection];
+    if (!item) return;
+    drag = { origin, item, start: { ...item }, handle: event.target.dataset.handle, pointerId: event.pointerId };
+    event.target.setPointerCapture(event.pointerId);
   });
-  canvas.addEventListener("pointermove", (event) => {
-    if (!drag || drag.pointerId !== event.pointerId) return;
+  surface.addEventListener("pointermove", (event) => {
+    if (!drag || drag.pointerId !== event.pointerId || design?.config.ItemList[selection] !== drag.item) return;
     const position = pointer(event);
-    drag.item.x = Math.min(63, Math.max(-63, drag.x + Math.round(position.x - drag.origin.x)));
-    drag.item.y = Math.min(63, Math.max(-63, drag.y + Math.round(position.y - drag.origin.y)));
-    for (const key of ["x", "y"]) {
+    const rect = transformItem(drag.start, drag.handle, position.x - drag.origin.x, position.y - drag.origin.y);
+    for (const [key, value] of Object.entries(rect)) {
+      if (drag.item[key] === value) continue;
+      drag.item[key] = value;
       const field = el("item-editor").querySelector('[data-key="' + key + '"]');
-      if (field) field.value = drag.item[key];
+      if (field) field.value = value;
     }
     redraw();
   });
-  const endDrag = protect(async () => {
-    if (!drag) return;
-    const commit = drag.item.x !== drag.x || drag.item.y !== drag.y;
+  const endDrag = protect(async (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const { item, start } = drag;
     drag = null;
-    if (commit) await persist();
+    if (design?.config.ItemList.includes(item) && ["x", "y", "w", "h"].some(key => item[key] !== start[key])) {
+      await persist();
+    }
   });
-  canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", endDrag);
-  canvas.addEventListener("lostpointercapture", endDrag);
+  surface.addEventListener("pointerup", endDrag);
+  surface.addEventListener("pointercancel", endDrag);
+  surface.addEventListener("lostpointercapture", endDrag);
 }
 
 async function boot() {
@@ -1250,7 +1281,7 @@ async function boot() {
     if (!active.thumbnail && prepared) await persist();
   }
   new ResizeObserver(redraw).observe(canvas);
-  setInterval(redraw, 50);
+  setInterval(drawCanvas, 50);
 }
 
 void protect(boot)();
