@@ -127,6 +127,34 @@ function dictionary(keys, source) {
   return Object.fromEntries(keys.map((key, index) => ["pixoo." + key, values[index]]));
 }
 
+const libraryHint = {
+  "en-US": "Drafts are shared. Select a device to see its uploads.",
+  "zh-CN": "未上传的设计通用。选择设备后可查看该设备的已上传设计和审核记录。",
+  "zh-TW": "未上傳的設計通用。選取裝置後可查看該裝置的已上傳設計和審核記錄。",
+  "ja-JP": "下書きは共通です。デバイスを選択すると、そのアップロード済みのデザインが表示されます。",
+  "th-TH": "แบบร่างใช้ได้ทุกเครื่อง เลือกอุปกรณ์เพื่อดูงานที่อัปโหลดไว้",
+  "fr-FR": "Brouillons partagés. Sélectionnez un appareil pour voir ses envois.",
+  "it-IT": "Bozze condivise. Seleziona un dispositivo per vedere i suoi caricamenti.",
+  "vi-VN": "Bản nháp dùng chung. Chọn thiết bị để xem các thiết kế đã tải lên.",
+  "es-ES": "Borradores compartidos. Elige un dispositivo para ver sus diseños subidos.",
+  "de-DE": "Entwürfe sind für alle Geräte verfügbar. Gerät auswählen, um seine Uploads zu sehen.",
+  "ru-RU": "Черновики общие. Выберите устройство, чтобы увидеть его загрузки.",
+  "pt-PT": "Rascunhos partilhados. Selecione um dispositivo para ver os seus envios.",
+  "ko-KR": "초안은 공용입니다. 기기를 선택하면 해당 기기에 업로드한 디자인이 표시됩니다.",
+  "sv-SE": "Utkast delas. Välj en enhet för att se dess uppladdningar.",
+  "uk-UA": "Чернетки спільні. Виберіть пристрій, щоб побачити його завантаження.",
+  "da-DK": "Kladder deles. Vælg en enhed for at se dens uploads.",
+  "tr-TR": "Taslaklar ortaktır. Yüklenen tasarımları görmek için cihazı seçin.",
+  "id-ID": "Draf digunakan bersama. Pilih perangkat untuk melihat unggahannya."
+};
+
+const deletion = {
+  "en-US": "This cannot be undone.|Delete “{name}” (#{clockId}) for device {deviceId} and remove it from My designs?|Select the device linked to this watchface first.|Could not delete the watchface.",
+  "zh-CN": "删除后无法恢复。|确定删除设备 {deviceId} 的表盘「{name}」（#{clockId}）吗？「我的设计」中的记录也会一并删除。|请先选择该表盘绑定的设备。|删除表盘失败。",
+  "zh-TW": "刪除後無法復原。|確定刪除裝置 {deviceId} 的錶盤「{name}」（#{clockId}）及「我的設計」中的記錄嗎？|請先選取此錶盤綁定的裝置。|刪除錶盤失敗。",
+  "ja-JP": "削除すると元に戻せません。|デバイス {deviceId} の文字盤「{name}」（#{clockId}）をマイデザインからも削除しますか？|この文字盤に紐づくデバイスを選択してください。|文字盤を削除できませんでした。"
+};
+
 export const pixoo = Object.fromEntries(Object.entries(controlsByLocale).map(([locale, source]) => {
   const control = dictionary(controls, source);
   return [locale, {
@@ -134,6 +162,8 @@ export const pixoo = Object.fromEntries(Object.entries(controlsByLocale).map(([l
     ...dictionary(details, detailsByLocale[locale]),
     ...dictionary(terms, termsByLocale[locale]),
     ...dictionary(["automaticCoverHint", "missingElementFiles"], uploadHints[locale]),
+    ...dictionary(["deleteWarning", "deleteOnline", "selectDeleteDevice", "deleteFailed"], deletion[locale] || deletion["en-US"]),
+    "pixoo.libraryHint": libraryHint[locale],
     "pixoo.onlineClockIdsFull": onlineClockIdsFull[locale],
     "pixoo.title": "Divoom PIXOO64 · " + control["pixoo.editor"],
     "pixoo.intro": "64×64 LED · Anyka CFG / BIN · ZIP",

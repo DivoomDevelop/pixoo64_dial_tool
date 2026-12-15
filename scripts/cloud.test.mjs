@@ -10,6 +10,24 @@ const clockId = 20018;
 const coverRef = "group1/M00/app-preview.jpg";
 const assetRef = "group1/M00/background.bin";
 
+test("delete sends one clock and requires explicit server confirmation", async () => {
+  const calls = [];
+  const request = async (url, options) => {
+    calls.push(JSON.parse(options.body));
+    assert.equal(url, "https://appchina.divoom-gz.com/Channel/DelDeviceClockInfo");
+    assert.equal(options.method, "POST");
+    return Response.json({ ReturnCode: 0 });
+  };
+  for (const id of [-1, 0, [clockId], 1.5]) await assert.rejects(cloud.deleteWatchface(deviceId, id, request));
+  await cloud.deleteWatchface(deviceId, clockId, request);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].DeviceId, deviceId);
+  assert.equal(calls[0].ClockId, clockId);
+  for (const ReturnCode of [null, 1, undefined, false]) {
+    await assert.rejects(cloud.deleteWatchface(deviceId, clockId, async () => Response.json({ ReturnCode })));
+  }
+});
+
 function draft() {
   const config = newConfig(clockId);
   config.ItemList = [makeItem({ itemId: "demo-time", front: "#050708" })];
@@ -54,6 +72,7 @@ test("sharing uploads assets, submits to review, then verifies the native device
     if (body.Command === "Channel/Upload_device_clock_info") {
       publication = body;
       assert.equal(body.ClockId, clockId);
+      assert.equal(body.DialType, 2);
       assert.equal(body.Status, 2);
       assert.equal(body.GetRawDataUrl, "https://example.com/fixture.json");
       assert.equal(body.RequestTime, 15);
@@ -74,6 +93,8 @@ test("sharing uploads assets, submits to review, then verifies the native device
         ItemList: ["0,29,64,5,4,3,1,34,50708,ff0000,0,"]
       });
     }
+    assert.equal(body.Command, "Channel/GetUserClockReview");
+    assert.equal(body.ClockId, clockId);
     return Response.json({ ReturnCode: 0, ReviewList: [{ IsUser: 0, ReviewDesc: "Pending", UpdateTime: 123 }] });
   };
   assert.deepEqual(await cloud.submit(deviceId, draft(), { shareToOthers: true }, request), {
@@ -109,7 +130,9 @@ test("native device mismatches never report a successful private upload", async 
       ClockList: posted ? [{ ClockId: clockId, Status: 0, PreviewImageUrl: coverRef }] : []
     });
   };
-  await assert.rejects(cloud.submit(targetDevice, draft(), { shareToOthers: false }, request), /设备接口尚未回读/);
+  await assert.rejects(cloud.submit(targetDevice, draft(), { shareToOthers: false }, request), {
+    message: /设备接口尚未回读/, acceptedClockId: clockId
+  });
 });
 
 test("private create and update retain ClockId and verify changed items, assets and request mode", async () => {

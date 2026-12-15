@@ -53,6 +53,11 @@ async function clocks(deviceId, request = fetch) {
   }));
 }
 
+async function deleteWatchface(deviceId, clockId, request = fetch) {
+  const result = await command("Channel/DelDeviceClockInfo", deviceId, { ClockId: validId(clockId, 16777215) }, request);
+  if (result.ReturnCode !== 0 && result.ReturnCode !== "0") throw new Error("Divoom server did not confirm deletion");
+}
+
 async function history(deviceId, clockId, request = fetch) {
   const data = await command("Channel/GetUserClockReview", deviceId, { ClockId: validId(clockId, 16777215) }, request);
   if (!Array.isArray(data.ReviewList)) throw new Error("Divoom response omitted ReviewList");
@@ -170,6 +175,7 @@ async function submit(deviceId, draft, options, request = fetch) {
   const key = deviceId + ":" + ClockId;
   if (submitting.has(key)) throw new Error("Watchface upload is already in progress");
   submitting.add(key);
+  let accepted = false;
   try {
     const existing = (await clocks(deviceId, request)).find(row => row.ClockId === ClockId);
     if (existing && (existing.Status == null || !options?.isUpdate || !MessageInfo)) {
@@ -190,7 +196,7 @@ async function submit(deviceId, draft, options, request = fetch) {
       ? "localrequest" : app.UrlInfo || "")).slice(0, 512);
     const lanPush = requestUrl === "localrequest";
     await command("Channel/Upload_device_clock_info", deviceId, {
-      ClockId, Name, AppId: Number(app.AppID) || 0, DialType: 1, SubClockIds: [],
+      ClockId, Name, AppId: Number(app.AppID) || 0, DialType: 2, SubClockIds: [],
       AppImageUrl, DeviceImageId, PreviewImageUrl: AppImageUrl, ItemList,
       Status, Classify: ClassifyId, ClassifyId, MessageInfo, ReviewDesc: MessageInfo,
       Desc: String(draft.config.DescCn || draft.config.DescEn || "").slice(0, 1000),
@@ -199,6 +205,7 @@ async function submit(deviceId, draft, options, request = fetch) {
       ...(app.DivoomAppType === undefined ? {} : { AppType: Number(app.DivoomAppType) }),
       AppList: draft.config.AppList || []
     }, request);
+    accepted = true;
     const saved = (await clocks(deviceId, request)).find(row => row.ClockId === ClockId);
     if (!saved || saved.Status !== Status || (saved.PreviewImageUrl || saved.AppImageUrl) !== AppImageUrl) {
       throw new Error("服务器尚未回读确认表盘状态及预览图，请刷新审核记录。");
@@ -215,7 +222,11 @@ async function submit(deviceId, draft, options, request = fetch) {
       }
     }
     return { ClockId, Status, ClassifyId, MessageInfo };
+  } catch (error) {
+    // The device owns the upload even if verification fails after server acceptance.
+    if (accepted) error.acceptedClockId = ClockId;
+    throw error;
   } finally { submitting.delete(key); }
 }
 
-module.exports = { clocks, history, submit, encodeCloudBin };
+module.exports = { clocks, history, deleteWatchface, submit, encodeCloudBin };

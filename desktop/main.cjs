@@ -51,10 +51,20 @@ app.whenReady().then(() => {
   ipcMain.handle("pixoo64:online-clocks", (event, deviceId) =>
     editor(event, async () => (await cloud.clocks(owner(deviceId))).map(({ ClockId, Status, ClassifyId, Classify }) =>
       ({ ClockId, Status, ClassifyId: Number(ClassifyId ?? Classify) || 0 }))));
+  ipcMain.handle("pixoo64:delete-watchface", (event, deviceId, clockId) =>
+    editor(event, () => cloud.deleteWatchface(owner(deviceId), clockId)));
   ipcMain.handle("pixoo64:review-history", (event, deviceId, clockId) =>
     editor(event, () => cloud.history(owner(deviceId), clockId)));
   ipcMain.handle("pixoo64:upload-watchface", (event, deviceId, draft, options) =>
-    editor(event, () => cloud.submit(owner(deviceId), draft, options)));
+    editor(event, async () => {
+      try {
+        return await cloud.submit(owner(deviceId), draft, options);
+      } catch (error) {
+        // Electron does not forward custom Error properties through invoke().
+        if (error.acceptedClockId) return { ClockId: error.acceptedClockId, verificationError: error.message };
+        throw error;
+      }
+    }));
 
   function openEditor() {
     const window = new BrowserWindow({

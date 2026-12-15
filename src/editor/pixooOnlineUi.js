@@ -1,8 +1,10 @@
 import { contentDigest, makeCloudDraft, makeCover, missingElementAssets } from "./pixooShare.js";
+import { canUseDesign, uploadFor } from "./localWatchfacesStore.js";
 import { FIRST_ONLINE_CLOCK_ID, LAST_ONLINE_CLOCK_ID } from "./pixooConfig.js";
 
 export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, save, updateLibrary, status, snapshot, showMissingAssets, selectOnline, localClockIds }) {
   const onlineByDevice = new Map();
+  const clockRequests = new Map();
   let activeRequest = 0;
   let busy = false;
   let editRevision = 0;
@@ -19,14 +21,44 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
   }
 
   function currentClock(design, device = selectedDevice()) {
-    return onlineByDevice.get(device?.deviceId)?.get(design?.config.ClockId);
+    const upload = uploadFor(design, device?.deviceId);
+    return upload && onlineByDevice.get(device.deviceId)?.get(upload.clockId);
+  }
+
+  async function confirmDeletion(design, name) {
+    if (busy) return false;
+    const deviceId = selectedDevice()?.deviceId;
+    if (!canUseDesign(design, deviceId)) throw new Error(t("pixoo.selectDeleteDevice"));
+    const clockId = uploadFor(design, deviceId)?.clockId;
+    if (!clockId) {
+      return confirm(t("localWatch.confirmDelete", { name }) + "\n" + t("pixoo.deleteWarning"));
+    }
+    if (!confirm(t("pixoo.deleteOnline", { name, deviceId, clockId }) + "\n" + t("pixoo.deleteWarning"))) return false;
+    busy = true;
+    const layout = el("main-layout");
+    const toolbar = document.querySelector(".topbar");
+    layout.inert = toolbar.inert = true;
+    try {
+      buttons();
+      status("");
+      await window.pixoo64.deleteWatchface(deviceId, clockId);
+      clockRequests.delete(deviceId);
+      onlineByDevice.get(deviceId)?.delete(clockId);
+      return true;
+    } catch (error) {
+      throw new Error(t("pixoo.deleteFailed") + " " + error.message);
+    } finally {
+      layout.inert = toolbar.inert = false;
+      busy = false;
+      buttons();
+    }
   }
 
   function libraryStatus(design) {
     const device = selectedDevice();
     const clock = currentClock(design, device);
     if (clock) return statusLabel(clock.Status);
-    if (device?.deviceId && !onlineByDevice.has(device.deviceId) && design.uploads?.[device.deviceId]?.clockId === design.config.ClockId) return statusLabel(null);
+    if (uploadFor(design, device?.deviceId)) return statusLabel(null);
     return t("localWatch.status.local");
   }
 
@@ -69,14 +101,14 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
       : t("ui.btn.lanCreate");
     el("btn-lan-share-watchface").textContent = online ? t("ui.btn.lanUpdateOnline")
       : t("ui.btn.lanShare");
-    const unavailable = busy || !device?.deviceId || !design;
-    const previous = online && design.uploads?.[device.deviceId];
-    const state = !unavailable && previous?.clockId === design.config.ClockId && previous.digest
+    const unavailable = busy || !device?.deviceId || !canUseDesign(design, device.deviceId);
+    const previous = uploadFor(design, device?.deviceId);
+    const state = !unavailable && online && previous?.clockId === design.config.ClockId && previous.digest
       ? compareDesign(design) : null;
     const noEdits = state && (state.pending || state.digest === previous.digest);
     el("btn-lan-create-on-device").disabled = unavailable || Boolean(noEdits);
     el("btn-lan-share-watchface").disabled = unavailable || !online || Boolean(noEdits);
-    el("btn-lan-review-history").disabled = unavailable;
+    el("btn-lan-review-history").disabled = unavailable || !previous;
     return state?.ready;
   }
 
@@ -87,28 +119,36 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
 
   async function refresh(device = selectedDevice()) {
     if (!device?.deviceId) { updateUi(); return null; }
+    const id = device.deviceId;
+    const request = Symbol();
+    clockRequests.set(id, request);
     try {
-      const rows = await window.pixoo64.onlineClocks(device.deviceId);
+      const rows = await window.pixoo64.onlineClocks(id);
       const indexed = new Map(rows.map(row => [row.ClockId, row]));
-      onlineByDevice.set(device.deviceId, indexed);
-      updateUi();
+      if (clockRequests.get(id) === request) onlineByDevice.set(id, indexed);
       return indexed;
     } catch (error) {
-      onlineByDevice.delete(device.deviceId);
-      updateUi();
+      if (clockRequests.get(id) === request) onlineByDevice.delete(id);
       throw error;
+    } finally {
+      if (clockRequests.get(id) === request) {
+        clockRequests.delete(id);
+        if (selectedDevice()?.deviceId === id) updateUi();
+      }
     }
   }
 
   async function openReview() {
     const device = selectedDevice();
     const design = activeDesign();
-    if (!device?.deviceId || !design) return;
+    const id = uploadFor(design, device?.deviceId)?.clockId;
+    if (busy || !id) return;
     const dialog = el("lan-review-dialog");
-    const id = design.config.ClockId;
     if (!dialog.open) dialog.showModal();
     const request = ++activeRequest;
-    el("lan-review-context").textContent = design.name + " · ClockId " + id + " · " + device.name;
+    const current = () => request === activeRequest && dialog.open && design === activeDesign()
+      && device.deviceId === selectedDevice()?.deviceId && uploadFor(design, device.deviceId)?.clockId === id;
+    el("lan-review-context").textContent = design.name + " · ClockId " + id + " · " + device.name + " (" + device.deviceId + ")";
     el("lan-review-status").textContent = t("lan.review.statusLoading");
     el("lan-review-status").className = "";
     el("lan-review-status-note").textContent = "";
@@ -116,22 +156,33 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
     el("lan-review-empty").hidden = false;
     el("lan-review-empty").textContent = t("lan.review.loading");
     el("lan-review-refresh").disabled = true;
-    const [clocks, notes] = await Promise.allSettled([refresh(device), window.pixoo64.reviewHistory(device.deviceId, id)]);
-    if (request !== activeRequest || !dialog.open) return;
-    el("lan-review-refresh").disabled = false;
-    const clock = clocks.status === "fulfilled" ? clocks.value?.get(id) : null;
+    // A slow or failed clock list must not block the review comments.
     const state = el("lan-review-status");
-    state.textContent = clock ? statusLabel(clock.Status) : clocks.status === "fulfilled"
-      ? t("lan.review.statusNotListed") : statusLabel(null);
-    const style = ({ 0: "private", 1: "pending", 2: "pending", 3: "approved", 4: "rejected" })[clock?.Status];
-    if (style) state.className = "lan-review-status--" + style;
-    if (clocks.status === "rejected") el("lan-review-status-note").textContent = clocks.reason.message;
-    const list = el("lan-review-list");
-    if (notes.status === "rejected") {
-      el("lan-review-empty").textContent = t("lan.review.loadFailed") + " · " + notes.reason.message;
-      return;
+    const statusRequest = refresh(device).then(clocks => {
+      if (!current()) return;
+      const clock = clocks.get(id);
+      state.textContent = clock ? statusLabel(clock.Status) : t("lan.review.statusNotListed");
+      const style = ({ 0: "private", 1: "pending", 2: "pending", 3: "approved", 4: "rejected" })[clock?.Status];
+      if (style) state.className = "lan-review-status--" + style;
+    }, error => {
+      if (!current()) return;
+      state.textContent = statusLabel(null);
+      el("lan-review-status-note").textContent = error.message;
+    });
+    try {
+      const notes = await window.pixoo64.reviewHistory(device.deviceId, id);
+      if (current()) renderNotes(notes);
+    } catch (error) {
+      if (current()) el("lan-review-empty").textContent = t("lan.review.loadFailed") + " · " + error.message;
+    } finally {
+      if (current()) el("lan-review-refresh").disabled = false;
     }
-    for (const note of notes.value) {
+    await statusRequest;
+  }
+
+  function renderNotes(notes) {
+    const list = el("lan-review-list");
+    for (const note of notes) {
       const row = document.createElement("li");
       row.className = note.actor === 1 ? "lan-review-entry--user" : "lan-review-entry--admin";
       const title = document.createElement("strong");
@@ -142,7 +193,7 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
       row.append(title, detail);
       list.append(row);
     }
-    el("lan-review-empty").hidden = notes.value.length > 0;
+    el("lan-review-empty").hidden = notes.length > 0;
     el("lan-review-empty").textContent = t("lan.review.noRecord");
   }
 
@@ -202,7 +253,7 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
   async function upload(apply = false) {
     const device = selectedDevice();
     const design = activeDesign();
-    if (busy || !device?.deviceId || !design || (!apply && !currentClock(design, device))) return;
+    if (busy || !device?.deviceId || !canUseDesign(design, device.deviceId) || (!apply && !currentClock(design, device))) return;
     const source = structuredClone(design);
     const originalId = source.config.ClockId;
     if (!source.config.ItemList.length) throw new Error(t("lan.err.emptyItemList"));
@@ -219,12 +270,14 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
     buttons();
     try {
       const clocks = await refresh(device);
-      const existing = clocks.get(originalId);
+      const previous = uploadFor(source, device.deviceId);
+      const existing = previous && clocks.get(previous.clockId);
+      if (previous) source.config.ClockId = previous.clockId;
       if (!stillActive()) return;
       if (!apply && !existing) return;
-      if (existing && originalId <= 1103) throw new Error(t("about.open") + " · ClockId > 1103");
-      if (!existing && (originalId < FIRST_ONLINE_CLOCK_ID || originalId > LAST_ONLINE_CLOCK_ID)) {
-        const used = new Set([...localClockIds(), ...clocks.keys()]);
+      if (existing && previous.clockId <= 1103) throw new Error(t("about.open") + " · ClockId > 1103");
+      const used = !previous && new Set([...localClockIds(source.id), ...clocks.keys()]);
+      if (used && (used.has(originalId) || originalId < FIRST_ONLINE_CLOCK_ID || originalId > LAST_ONLINE_CLOCK_ID)) {
         let candidate = FIRST_ONLINE_CLOCK_ID;
         while (used.has(candidate) && candidate <= LAST_ONLINE_CLOCK_ID) candidate++;
         if (candidate > LAST_ONLINE_CLOCK_ID) throw new Error(t("pixoo.onlineClockIdsFull"));
@@ -233,8 +286,7 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
       const id = source.config.ClockId;
       const { draft, digest } = await publication(source, elementTypes, true);
       if (!stillActive()) return;
-      const previous = source.uploads?.[device.deviceId];
-      if (existing && previous?.clockId === id && digest === previous.digest) return;
+      if (existing && digest === previous.digest) return;
       const options = await confirmUpload({ design: source, device, online: existing, apply });
       if (!options || !stillActive()) return;
       const layout = el("main-layout");
@@ -248,17 +300,23 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
           design.config.ClockId = id;
           await save(design);
         }
+        if (selectedDevice()?.deviceId !== device.deviceId || activeDesign() !== design) return;
         const result = await window.pixoo64.uploadWatchface(device.deviceId, draft, options);
+        clockRequests.delete(device.deviceId);
+        if (result.verificationError) {
+          design.uploads = { [device.deviceId]: { clockId: id } };
+          await save(design);
+          throw new Error(result.verificationError);
+        }
         const latest = onlineByDevice.get(device.deviceId) ?? clocks;
         latest.set(id, result);
         onlineByDevice.set(device.deviceId, latest);
-        design.uploads ||= {};
-        design.uploads[device.deviceId] = { clockId: id, digest };
+        design.uploads = { [device.deviceId]: { clockId: id, digest } };
         await save(design);
         comparison = { design, digest };
         status(result.Status === 2 ? t("lan.share.successPublic")
           : t("lan.share.successPrivate"));
-        await selectOnline(device, id, !apply);
+        if (selectedDevice()?.deviceId === device.deviceId) await selectOnline(device, id, !apply);
       } finally {
         layout.inert = false;
         toolbar.inert = false;
@@ -266,5 +324,5 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
     } finally { busy = false; updateUi(); }
   }
 
-  return { buttons, designChanged, libraryStatus, currentClock, refresh, openReview, upload };
+  return { buttons, designChanged, libraryStatus, confirmDeletion, currentClock, refresh, openReview, upload };
 }

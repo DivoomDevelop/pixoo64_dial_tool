@@ -1,7 +1,7 @@
 {
   "name": "divoom-pixoo64-watchface-editor",
   "productName": "PIXOO64 Watchface Editor",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "private": true,
   "author": "Divoom",
   "description": "Divoom PIXOO64 64×64 watchface editor",

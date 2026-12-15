@@ -17,7 +17,7 @@ export const editorLabels = {
   "btn-export-package": "pixoo.exportPackage", "btn-preview-png": "pixoo.savePreview", "lbl-lang": "ui.language",
   "btn-about": "about.open", "sec-local-watch-title": "ui.sec.localWatch",
   "btn-new-watchface": "ui.btn.newWatchface", "btn-import-watchface": "localWatch.importBtn",
-  "local-watch-hint": "ui.appSubtitle", "sec-background-title": "ui.sec.background",
+  "local-watch-hint": "pixoo.libraryHint", "sec-background-title": "ui.sec.background",
   "lbl-input-bg-file": "ui.label.bgFile", "lbl-bg-source-path": "ui.label.bgSourcePath",
   "btn-clear-bg": "ui.btn.clearBg", "sec-app-preview-title": "ui.sec.appPreview",
   "lbl-input-app-preview-file": "ui.label.appPreviewFile", "lbl-app-preview-source-path": "ui.label.appPreviewSourcePath",

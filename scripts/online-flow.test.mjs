@@ -46,6 +46,7 @@ class Control extends EventTarget {
 for (const { share, startId } of [
   { share: false, startId: 625 },
   { share: false, startId: clockId },
+  { share: false, startId: FIRST_ONLINE_CLOCK_ID },
   { share: true, startId: FIRST_ONLINE_CLOCK_ID + 2 }
 ]) {
   test(`first create from ClockId ${startId} is ${share ? "submitted for review" : "private"} and enables online updates`, async t => {
@@ -144,6 +145,8 @@ for (const { share, startId } of [
     assert.equal(row.appPreview, undefined);
     assert.deepEqual(savedIds, startId === assignedId ? [assignedId] : [assignedId, assignedId]);
     assert.deepEqual(selected, [[device, assignedId, false]]);
+    assert.equal(el("btn-lan-review-history").disabled, false);
+    assert.equal(row.uploads[device.deviceId].clockId, assignedId);
     assert.equal(uploadButton.disabled, true);
     assert.equal(applyButton.disabled, true);
     assert.equal(uploadButton.textContent, "ui.btn.lanUpdateOnline");
@@ -174,3 +177,97 @@ for (const { share, startId } of [
     assert.equal(applyButton.disabled, true);
   });
 }
+
+test("legacy uploads split by device while drafts remain shared", async t => {
+  const store = await import("../src/editor/localWatchfacesStore.js");
+  const saved = new Map([[store.STORAGE_KEY, JSON.stringify([
+    { ...design(), id: "shared", uploads: {} },
+    { ...design(), id: "old", uploads: { 11: { clockId: 60001 }, 22: { clockId: 60002 } } }
+  ])]]);
+  globalThis.localStorage = { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) };
+  t.after(() => { delete globalThis.localStorage; });
+  await store.initializeWatchfacesStore();
+  const ids = deviceId => store.listWatchfaces().filter(row => store.canUseDesign(row, deviceId))
+    .map(row => row.config.ClockId);
+  assert.deepEqual(ids(), [clockId]);
+  assert.deepEqual(ids(11), [clockId, 60001]);
+  assert.deepEqual(ids(22), [clockId, 60002]);
+  assert.deepEqual(ids(33), [clockId]);
+  await store.removeWatchface("old");
+  assert.deepEqual(ids(11), [clockId]);
+  assert.deepEqual(ids(22), [clockId, 60002]);
+});
+
+test("reviews follow the upload despite local ID changes, failed status requests and late replies", async t => {
+  const linked = { ...design(), uploads: { [device.deviceId]: { clockId: 60007 } } };
+  const draft = design();
+  draft.config.ClockId = 60007;
+  let active = linked;
+  let selected = device;
+  const calls = [];
+  const controls = new Map();
+  function el(id) {
+    if (!controls.has(id)) controls.set(id, {});
+    return controls.get(id);
+  }
+  el("lan-review-dialog").showModal = function () { this.open = true; };
+  const list = el("lan-review-list");
+  list.replaceChildren = () => { list.entries = []; };
+  list.append = item => list.entries.push(item);
+  globalThis.document = {
+    documentElement: { lang: "en-US" },
+    createElement: () => ({ append(...children) { this.children = children; } })
+  };
+  globalThis.window = { pixoo64: {
+    onlineClocks: async () => [{ ClockId: 60007, Status: 4 }],
+    reviewHistory: async (...args) => {
+      calls.push(args);
+      return [{ actor: 0, description: "Adjust the cover", time: 123 }];
+    }
+  } };
+  t.after(() => { delete globalThis.window; delete globalThis.document; });
+  const ui = createOnlineUi({
+    el, t: key => key, activeDesign: () => active, selectedDevice: () => selected, updateLibrary() {}
+  });
+  await ui.refresh();
+  assert.equal(ui.libraryStatus(linked), "localWatch.status.rejected");
+  assert.equal(ui.libraryStatus(draft), "localWatch.status.local");
+  active = draft;
+  ui.buttons();
+  assert.equal(el("btn-lan-review-history").disabled, true);
+  await ui.openReview();
+  active = linked;
+  selected = { deviceId: 22 };
+  ui.buttons();
+  assert.equal(el("btn-lan-create-on-device").disabled, true);
+  await ui.upload(true);
+  await ui.openReview();
+  await assert.rejects(ui.confirmDeletion(active, active.name), /selectDeleteDevice/);
+  assert.deepEqual(calls, []);
+
+  selected = device;
+  window.pixoo64.onlineClocks = async () => { throw new Error("offline"); };
+  await ui.openReview();
+  assert.deepEqual(calls, [[device.deviceId, 60007]]);
+  assert.equal(el("lan-review-status-note").textContent, "offline");
+  assert.match(list.entries[0].children[1].textContent, /Adjust the cover/);
+  assert.equal(el("lan-review-empty").hidden, true);
+
+  const olderStatus = Promise.withResolvers();
+  window.pixoo64.onlineClocks = () => olderStatus.promise;
+  const pending = Promise.withResolvers();
+  window.pixoo64.reviewHistory = () => pending.promise;
+  const first = ui.openReview();
+  active = { ...design(), uploads: { [device.deviceId]: { clockId: 60008 } } };
+  window.pixoo64.reviewHistory = async () => [];
+  window.pixoo64.onlineClocks = async () => [{ ClockId: 60008, Status: 3 }];
+  await ui.openReview();
+  olderStatus.resolve([{ ClockId: 60008, Status: 2 }]);
+  pending.resolve([{ actor: 1, description: "obsolete" }]);
+  await first;
+  assert.equal(ui.libraryStatus(active), "localWatch.status.approved");
+  assert.equal(el("lan-review-status").textContent, "localWatch.status.approved");
+  assert.equal(list.entries.length, 0);
+  assert.equal(el("lan-review-empty").textContent, "lan.review.noRecord");
+  assert.match(el("lan-review-context").textContent, /60008/);
+});

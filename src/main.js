@@ -3,7 +3,7 @@ import "./pixoo.css";
 import { version as editorVersion } from "../package.json";
 import { setupUpdates } from "./updateUi.js";
 import {
-  BUNDLED_STARTER_WATCHFACE_ID, getLastActiveId, initializeWatchfacesStore, listWatchfaces,
+  BUNDLED_STARTER_WATCHFACE_ID, canUseDesign, uploadFor, getLastActiveId, initializeWatchfacesStore, listWatchfaces,
   newWatchfaceId, removeWatchface, setLastActiveId, upsert
 } from "./editor/localWatchfacesStore.js";
 import {
@@ -46,6 +46,7 @@ let design;
 let currentTemplate;
 let mode = "local";
 let selection = -1;
+let listSelectedItem = null;
 let prepared = null;
 let generation = 0;
 let templateGeneration = 0;
@@ -56,10 +57,16 @@ let devices = [];
 const selectedDevice = () => devices.find(record => record.ip === el("select-lan-device").value);
 const online = createOnlineUi({
   el, t, selectedDevice, activeDesign: () => mode === "local" ? design : null, types: () => types,
-  localClockIds: () => listWatchfaces().map(row => row.config.ClockId),
+  localClockIds: exceptId => visibleDesigns().filter(row => row.id !== exceptId)
+    .map(row => uploadFor(row, selectedDevice()?.deviceId)?.clockId ?? row.config.ClockId),
   save: async (row) => {
-    if (row === design) { renderWorkspace(); await persist(); }
-    else await upsert(structuredClone(row));
+    if (row === design && canUseDesign(row, selectedDevice()?.deviceId)) {
+      renderWorkspace();
+      await persist();
+    } else {
+      await upsert(structuredClone(row));
+      if (row === design) await restoreDesign();
+    }
   },
   updateLibrary: renderLibrary, status,
   snapshot: async (row) => snapshot(row, await loadScene(row)),
@@ -215,13 +222,36 @@ function libraryThumb(row) {
   return frame;
 }
 
+function visibleDesigns() {
+  const deviceId = selectedDevice()?.deviceId;
+  return listWatchfaces().filter(row => canUseDesign(row, deviceId));
+}
+
+function restoreDesign() {
+  const rows = visibleDesigns();
+  const lastId = getLastActiveId();
+  return showDesign(structuredClone(rows.find(row => row.id === lastId) || rows[0] || null));
+}
+
+async function deviceChanged() {
+  const review = el("lan-review-dialog");
+  if (review.open) review.close();
+  if (mode === "local" && !canUseDesign(design, selectedDevice()?.deviceId)) {
+    await restoreDesign();
+  } else {
+    renderLibrary();
+    online.buttons();
+  }
+  await online.refresh();
+}
+
 function renderLibrary() {
   const list = el("local-watchface-list");
   list.replaceChildren();
-  for (const row of listWatchfaces()) {
+  for (const row of visibleDesigns()) {
     const node = document.createElement("li");
     node.classList.toggle("active", mode === "local" && row.id === design?.id);
-    const open = button("", async () => showDesign(structuredClone(row)), "local-watch-row-main");
+    const open = button("", async () => showDesign(structuredClone(row), node), "local-watch-row-main");
     const meta = document.createElement("div");
     meta.className = "local-watch-meta";
     const title = document.createElement("span");
@@ -251,26 +281,21 @@ function renderLibrary() {
         await addDesign(structuredClone(design?.id === row.id ? design : row), t("pixoo.copyOf", { name: designName(row) }));
       }, "btn-ghost btn-compact"),
       button(t("ui.btn.del"), async () => {
-        if (!confirm(t("localWatch.confirmDelete", { name: designName(row) }))) return;
+        if (!await online.confirmDeletion(row, designName(row))) return;
         await removeWatchface(row.id);
         thumbnails.delete(row.id);
-        if (design?.id === row.id) {
-          const next = listWatchfaces()[0];
-          if (next) await showDesign(structuredClone(next));
-          else {
-            design = null;
-            prepared = null;
-            selection = -1;
-            generation++;
-            setLastActiveId("");
-            renderWorkspace();
-            redraw();
-          }
-        }
-        renderLibrary();
+        if (design?.id === row.id) await restoreDesign();
+        else renderLibrary();
       }, "btn-ghost btn-compact local-watch-delete")
     );
-    node.append(open, actions);
+    node.append(open);
+    if (uploadFor(row, selectedDevice()?.deviceId)) {
+      node.append(button(t("ui.btn.lanReviewHistory"), async () => {
+        const preview = design?.id !== row.id && showDesign(structuredClone(row), node);
+        await Promise.all([preview, design?.id === row.id && online.openReview()]);
+      }, "btn-ghost btn-compact"));
+    }
+    node.append(actions);
     list.append(node);
   }
 }
@@ -341,15 +366,27 @@ async function persist() {
   if (design === target) renderLibrary();
 }
 
-async function showDesign(row) {
+async function showDesign(row, libraryItem) {
+  if (mode === "local" && row) {
+    const deviceId = selectedDevice()?.deviceId;
+    if (!canUseDesign(row, deviceId)) return;
+    const upload = uploadFor(row, deviceId);
+    if (upload) row.config.ClockId = upload.clockId;
+  }
   status("");
+  generation++;
   design = row;
   selection = -1;
   prepared = null;
   previewStart = performance.now();
-  if (mode === "local") setLastActiveId(row.id);
+  if (mode === "local" && row) setLastActiveId(row.id);
   renderWorkspace();
-  renderLibrary();
+  if (libraryItem) {
+    el("local-watchface-list").querySelector("li.active")?.classList.remove("active");
+    libraryItem.classList.add("active");
+  } else {
+    renderLibrary();
+  }
   redraw();
   await prepare();
 }
@@ -450,16 +487,7 @@ function switchMode(next, load = true) {
   }
   if (!load) return;
   if (isLocal) {
-    const active = listWatchfaces().find((row) => row.id === getLastActiveId()) || listWatchfaces()[0];
-    if (active) void protect(() => showDesign(structuredClone(active)))();
-    else {
-      design = null;
-      prepared = null;
-      selection = -1;
-      generation++;
-      renderWorkspace();
-      redraw();
-    }
+    void protect(restoreDesign)();
   } else {
     design = null;
     prepared = null;
@@ -470,10 +498,27 @@ function switchMode(next, load = true) {
   applySize();
 }
 
+function hitItem(items, point) {
+  // Prefer a manual list choice, then the smallest box, breaking ties in paint order.
+  let hit = -1;
+  let minArea = Infinity;
+  for (const [index, item] of items.entries()) {
+    const { x, y, w, h } = item;
+    if (point.x < x || point.x >= x + w || point.y < y || point.y >= y + h) continue;
+    if (item === listSelectedItem) return index;
+    if (w * h <= minArea) {
+      hit = index;
+      minArea = w * h;
+    }
+  }
+  return hit;
+}
+
 function renderItemList() {
   const list = el("item-list");
   list.replaceChildren();
   const items = design?.config.ItemList || [];
+  if (items[selection] !== listSelectedItem) listSelectedItem = null;
   el("txt-item-count").textContent = String(items.length);
   for (const [index, item] of items.entries()) {
     const row = document.createElement("li");
@@ -486,9 +531,12 @@ function renderItemList() {
     label.className = "disp-label";
     label.textContent = item.info || displayName(item.type);
     row.append(mark, label);
-    row.addEventListener("click", () => selectItem(index));
+    row.addEventListener("click", () => {
+      listSelectedItem = item;
+      selectItem(index);
+    });
     row.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectItem(index); }
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); row.click(); }
     });
     list.append(row);
   }
@@ -932,6 +980,7 @@ function renderWorkspace() {
   el("txt-desc-user").value = config?.DescCn || config?.DescEn || "";
   for (const id of ["btn-export-cfg", "btn-export-package", "btn-preview-png", "clock-id-input",
     "input-bg-file", "input-app-preview-file", "txt-desc-user"]) el(id).disabled = !config;
+  el("clock-id-input").readOnly = Boolean(uploadFor(design, selectedDevice()?.deviceId));
   el("btn-clear-bg").disabled = !design?.background;
   el("btn-clear-app-preview").disabled = !design?.appPreview;
   refreshAssetPreviews();
@@ -1032,6 +1081,7 @@ function bind() {
   });
   change("clock-id-input", async (event) => {
     const input = event.target;
+    if (!design || input.readOnly) return;
     if (!input.value || !input.checkValidity()) { input.reportValidity(); input.value = design.config.ClockId; return; }
     design.config.ClockId = Number(input.value);
     renderWorkspace();
@@ -1066,8 +1116,7 @@ function bind() {
       token.value = "";
       el("btn-lan-show-current-clock").hidden = !selectedDevice();
       syncLanFields();
-      online.buttons();
-      await online.refresh();
+      await deviceChanged();
     });
     change("lan-hardware", () => { token.value = ""; syncLanFields(); });
     click("btn-refresh-lan-devices", async () => {
@@ -1075,16 +1124,20 @@ function bind() {
       refresh.disabled = true;
       status(t("lan.busy"));
       try {
-        devices = await window.pixoo64.discover();
+        const discovered = await window.pixoo64.discover();
+        const previousId = selectedDevice()?.deviceId;
+        devices = discovered;
         renderDeviceList();
+        if (previousId) selector.value = devices.find(row => row.deviceId === previousId)?.ip || "";
         if (!selector.value && devices.length === 1) selector.value = devices[0].ip;
+        if (selectedDevice()?.deviceId !== previousId) token.value = "";
         selector.dataset.lastDevice = selector.value;
         el("btn-lan-show-current-clock").hidden = !selectedDevice();
         syncLanFields();
         status(devices.length
           ? t("pixoo.selectDevice") + " (" + devices.length + ")"
           : t("pixoo.manualDevice"));
-        await online.refresh();
+        await deviceChanged();
       } finally { refresh.disabled = false; }
     });
     syncLanFields();
@@ -1128,6 +1181,7 @@ function bind() {
   async function sendDevicePreview() {
     if (!design || !prepared || !window.pixoo64?.sendPreview) return;
     const device = selectedDevice();
+    if (!canUseDesign(design, device?.deviceId)) return;
     const address = device?.ip ?? ip.value.trim();
     const version = device?.hardware ?? Number(hardware.value);
     const deviceToken = token.value.trim();
@@ -1222,9 +1276,9 @@ function bind() {
     if (mode !== "local" || !design || drag || event.button !== 0) return;
     const origin = pointer(event);
     const items = design.config.ItemList;
-    if (!selectionBox.contains(event.target)) {
-      selectItem(items.findLastIndex(({ x, y, w, h }) =>
-        origin.x >= x && origin.x < x + w && origin.y >= y && origin.y < y + h));
+    if (!event.target.dataset.handle) {
+      const hit = hitItem(items, origin);
+      if (hit !== selection) selectItem(hit);
     }
     const item = items[selection];
     if (!item) return;
@@ -1274,12 +1328,9 @@ async function boot() {
     });
   }
   localStorage.setItem("pixoo64-library-initialized", "1");
-  const active = listWatchfaces().find((row) => row.id === getLastActiveId()) || listWatchfaces()[0];
   applyLanguage();
-  if (active) {
-    await showDesign(structuredClone(active));
-    if (!active.thumbnail && prepared) await persist();
-  }
+  await restoreDesign();
+  if (design && !design.thumbnail && prepared) await persist();
   new ResizeObserver(redraw).observe(canvas);
   setInterval(drawCanvas, 50);
 }

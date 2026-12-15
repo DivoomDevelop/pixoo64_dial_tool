@@ -25,6 +25,27 @@ function sortRows(rows) {
   return rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 
+export function uploadFor(row, deviceId) {
+  const upload = deviceId && row?.uploads?.[deviceId];
+  return Number.isSafeInteger(upload?.clockId) && upload.clockId > 0 ? upload : null;
+}
+
+export function canUseDesign(row, deviceId) {
+  return Boolean(row) && (Boolean(uploadFor(row, deviceId))
+    || !Object.keys(row.uploads || {}).some(id => uploadFor(row, id)));
+}
+
+// Older versions could publish a single local row to multiple devices.
+// Give each upload independent edits and deletion while retaining every link.
+function splitUploads(row) {
+  const devices = Object.keys(row.uploads || {}).filter(id => uploadFor(row, id));
+  if (devices.length < 2) return [row];
+  return devices.map((id, index) => ({
+    ...row, id: index ? newWatchfaceId() : row.id, uploads: { [id]: row.uploads[id] },
+    config: { ...row.config, ClockId: row.uploads[id].clockId }
+  }));
+}
+
 function openDatabase() {
   if (typeof indexedDB === "undefined") return Promise.reject(new Error("IndexedDB unavailable"));
   return new Promise((resolve, reject) => {
@@ -59,7 +80,7 @@ export function initializeWatchfacesStore() {
       database = await openDatabase();
     } catch {
       // Keep the old storage path available when IndexedDB is blocked.
-      cachedRows = sortRows(legacyRows);
+      cachedRows = sortRows(legacyRows.flatMap(splitUploads));
       return;
     }
     const storedRows = await transact("readonly", (store, setResult) => {
@@ -74,12 +95,17 @@ export function initializeWatchfacesStore() {
       merged.set(row.id, row);
       return true;
     });
+    const rows = [...merged.values()].flatMap(row => {
+      const copies = splitUploads(row);
+      if (copies.length > 1) toMigrate.push(...copies);
+      return copies;
+    });
     if (toMigrate.length) {
       await transact("readwrite", (store) => {
         for (const row of toMigrate) store.put(row);
       });
     }
-    cachedRows = sortRows([...merged.values()]);
+    cachedRows = sortRows(rows);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
