@@ -118,7 +118,11 @@ function renderDeviceList() {
   select.value = devices.some((device) => device.ip === active) ? active : "";
 }
 
-const renderUpdates = setupUpdates(el, getLocaleCode);
+const renderUpdates = setupUpdates(el, getLocaleCode, async () => {
+  if (online.isBusy() || el("btn-device-preview").disabled) return false;
+  await persist();
+  return true;
+});
 
 function applyLanguage() {
   document.documentElement.lang = getLocaleCode();

@@ -324,5 +324,5 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
     } finally { busy = false; updateUi(); }
   }
 
-  return { buttons, designChanged, libraryStatus, confirmDeletion, currentClock, refresh, openReview, upload };
+  return { isBusy: () => busy, buttons, designChanged, libraryStatus, confirmDeletion, currentClock, refresh, openReview, upload };
 }

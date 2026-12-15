@@ -19,42 +19,72 @@ const labels = {
   th: "ตรวจสอบการอัปเดต|กำลังตรวจสอบ…|เป็นเวอร์ชันล่าสุดแล้ว|ตรวจสอบไม่สำเร็จ|เวอร์ชันใหม่|เวอร์ชันทดลอง|หน้าดาวน์โหลด|ปิด"
 };
 
-export function setupUpdates(el, locale) {
-  const api = window.pixoo64;
-  if (!api?.checkUpdate) return () => {};
+const actions = {
+  "zh-CN": "立即更新|下载中|继续安装|请保存设计并等待设备操作完成|正在启动安装程序，编辑器即将关闭|更新失败，请重试",
+  "zh-TW": "立即更新|下載中|繼續安裝|請儲存設計並等待裝置操作完成|正在啟動安裝程式，編輯器即將關閉|更新失敗，請重試",
+  en: "Update now|Downloading|Continue installation|Save your design and wait for device operations to finish|Starting installer. The editor will close.|Update failed. Try again."
+};
+
+export function setupUpdates(el, locale, prepareInstall) {
+  const api = window.pixoo64?.updates;
+  if (!api) return () => {};
   const check = el("desktop-update-check");
   const banner = el("desktop-update-banner");
   const open = el("desktop-update-open");
   const dismiss = el("desktop-update-dismiss");
-  let update;
-  let failed = false;
+  let state;
+  let manual = false;
+  let running = false;
   function render() {
+    if (!state?.enabled) return;
     const language = locale();
     const [label, busy, current, error, available, preview, download, close] =
       (labels[language] || labels[language.split("-")[0]] || labels.en).split("|");
+    const [apply, progress, resume, save, installing, applyFailed] = (actions[language] || actions.en).split("|");
+    const { status, version, percent, canInstall, prerelease } = state;
+    check.hidden = false;
+    check.disabled = running || ["checking", "downloading", "installing"].includes(status);
     check.textContent = label;
-    open.textContent = download;
+    open.textContent = !canInstall ? download : status === "ready" ? resume : apply;
+    open.hidden = !["available", "ready", "applyFailed"].includes(status);
+    open.disabled = running;
     dismiss.textContent = close;
-    open.hidden = !update;
-    el("desktop-update-status").textContent = check.disabled ? busy : failed ? error
-      : update ? (update.prerelease ? preview : available) + " v" + update.version : current;
+    dismiss.disabled = running || status === "installing";
+    el("desktop-update-status").textContent = {
+      checking: busy, current, checkFailed: error, applyFailed, installing,
+      available: (prerelease ? preview : available) + " v" + version,
+      downloading: progress + " v" + version + " · " + percent + "%",
+      ready: "v" + version + " · " + save
+    }[status] || "";
   }
-  async function run(manual) {
-    check.disabled = true;
-    banner.hidden = !manual;
-    update = null;
-    failed = false;
-    render();
-    try { update = await api.checkUpdate(); }
-    catch { failed = true; }
-    check.disabled = false;
-    if (update) banner.hidden = false;
+  function show(next) {
+    state = next;
+    banner.hidden = !state.enabled || (!manual && ["idle", "checking", "current", "checkFailed"].includes(state.status));
     render();
   }
-  check.hidden = false;
-  check.onclick = () => run(true);
+  api.onState(show);
+  api.getState().then(show);
+  check.onclick = async () => {
+    manual = true;
+    show(await api.check());
+  };
   dismiss.onclick = () => { banner.hidden = true; };
-  open.onclick = () => api.openRelease();
-  void run(false);
+  open.onclick = async () => {
+    running = true;
+    render();
+    try {
+      if (state.status !== "ready") show(await api.apply());
+      if (state.status !== "ready") return;
+      document.body.inert = true;
+      if (await prepareInstall()) show(await api.install());
+    } catch (error) {
+      console.warn("Update interrupted", error);
+      show(await api.getState());
+    } finally {
+      if (state.status !== "installing") document.body.inert = false;
+      running = false;
+      render();
+    }
+  };
   return render;
 }

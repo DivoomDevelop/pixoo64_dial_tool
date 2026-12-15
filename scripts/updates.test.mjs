@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { checkUpdate, selectUpdate } from "../desktop/updates.cjs";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createDesktopUpdater, checkUpdate, selectUpdate } from "../desktop/updates.cjs";
 
 const product = { repository: "DivoomDevelop/pixoo64_dial_tool", productPrefix: "PIXOO64-Watchface-Editor-" };
 const REPO = `https://github.com/${product.repository}/releases`;
@@ -41,4 +44,29 @@ test("PIXOO64 checks its own releases and distinguishes failures from current", 
   assert.equal((await checkUpdate("0.1.13", fetch, "win32", "x64")).version, "0.1.14");
   assert.equal(await checkUpdate("0.1.14", fetch, "win32", "x64"), null);
   await assert.rejects(checkUpdate("0.1.13", async () => new Response(null, { status: 403 }), "win32", "x64"));
+});
+
+test("Windows updater validates downloads, retries and rechecks before launching", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "pixoo-update-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const events = [];
+  let data = Buffer.alloc(bytes.length);
+  const updater = createDesktopUpdater({
+    app: { isPackaged: true, getPath: () => dir, getVersion: () => "1.0.0", quit: () => events.push("quit") },
+    platform: "win32", arch: "x64",
+    fetch: async url => url.startsWith(REPO) ? new Response(data) : Response.json([release("1.1.0")]),
+    notify: state => events.push(state.status),
+    launchInstaller: async () => events.push("launch")
+  });
+  assert.equal((await updater.check()).status, "available");
+  assert.equal((await updater.apply()).status, "applyFailed");
+  data = bytes;
+  assert.equal((await updater.apply()).status, "ready");
+  await writeFile(join(dir, "desktop-updates", "pending.exe"), Buffer.alloc(bytes.length));
+  assert.equal((await updater.install()).status, "applyFailed");
+  assert.ok(!events.includes("launch"));
+  await updater.apply();
+  await updater.install();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events.slice(-2), ["launch", "quit"]);
 });

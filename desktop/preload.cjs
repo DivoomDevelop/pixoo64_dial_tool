@@ -1,8 +1,13 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("pixoo64", {
-  checkUpdate: () => ipcRenderer.invoke("pixoo64:check-update"),
-  openRelease: () => ipcRenderer.invoke("pixoo64:open-release"),
+  updates: {
+    getState: () => ipcRenderer.invoke("pixoo64:update-getState"),
+    check: () => ipcRenderer.invoke("pixoo64:update-check"),
+    apply: () => ipcRenderer.invoke("pixoo64:update-apply"),
+    install: () => ipcRenderer.invoke("pixoo64:update-install"),
+    onState(callback) { ipcRenderer.on("pixoo64:update-state", (_, state) => callback(state)); }
+  },
   discover: () => ipcRenderer.invoke("pixoo64:discover"),
   onlineClocks: (deviceId) => ipcRenderer.invoke("pixoo64:online-clocks", deviceId),
   deleteWatchface: (deviceId, clockId) => ipcRenderer.invoke("pixoo64:delete-watchface", deviceId, clockId),
