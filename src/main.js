@@ -15,6 +15,7 @@ import {
 } from "./editor/pixooConfig.js";
 import { decodePixooImage } from "./editor/pixooImage.js";
 import { imageFrameRule, imageMinimumSize } from "./editor/pixooImageRules.js";
+import { PixooItemError } from "./editor/pixooItemError.js";
 import { createPreviewLoader, previewScene } from "./editor/pixooPreview.js";
 import { transformItem } from "./editor/pixooTransform.js";
 import { getBytes, jsonBytes, makeArchive, openDesignFiles } from "./editor/pixooPackage.js";
@@ -100,7 +101,9 @@ function status(message, error = false) {
 function protect(action) {
   return async (...args) => {
     try { await action(...args); }
-    catch (error) { status(error.message || String(error), true); }
+    catch (error) {
+      status(error instanceof PixooItemError ? error.format(displayName) : error.message || String(error), true);
+    }
   };
 }
 

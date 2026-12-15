@@ -1,4 +1,5 @@
 import { validateImageSizes } from "./pixooImageRules.js";
+import { PixooItemError } from "./pixooItemError.js";
 
 export const SCREEN_SIZE = 64;
 export const FIRST_LOCAL_CLOCK_ID = 20001;
@@ -104,7 +105,8 @@ export function writeConfig(config, now = Date.now()) {
 
 export function validateWatchface(config) {
   validateImageSizes(config.ItemList);
-  for (const { type, w, h } of config.ItemList) {
+  for (const [index, item] of config.ItemList.entries()) {
+    const { type, w, h } = item;
     if (type >= 118 && type <= 123 && w && h) {
       const app = config.AppList[0];
       const slot = type - 117;
@@ -113,7 +115,7 @@ export function validateWatchface(config) {
           || !Number(settings.get("DivoomRequestSwitch" + slot))
           || !settings.get("DivoomRequestUrl" + slot)
           || !Number(settings.get("CustomDialFontListUrl" + slot))) {
-        throw new Error(`元素 ${type} 需要旧版自定义表盘的独立请求配置。普通外部请求请选应用项数据。 / Element ${type} requires legacy custom-dial request settings. For external requests, use app data elements.`);
+        throw new PixooItemError(index, item, "需要旧版自定义表盘的独立请求配置。普通外部请求请选应用项数据。 / Requires legacy custom-dial request settings. For external requests, use app data elements.");
       }
     }
   }

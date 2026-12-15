@@ -1,3 +1,5 @@
+import { PixooItemError } from "./pixooItemError.js";
+
 // Frame grouping in Anyka divoom_disp_clock_send_disp_item().
 const groups = [
   [[59, 60, 61, 62, 69, 70, 71, 72], 10, "pixoo.digits"],
@@ -31,10 +33,11 @@ export function imageMinimumSize(type) {
 }
 
 export function validateImageSizes(items) {
-  for (const { type, w, h } of items) {
+  for (const [index, item] of items.entries()) {
+    const { type, w, h } = item;
     const minimum = imageMinimumSize(type);
     if (minimum && w !== 0 && h !== 0 && (w < minimum.width || h < minimum.height)) {
-      throw new Error(`元素 ${type} 的最小尺寸为 ${minimum.width}×${minimum.height} / Element ${type} requires at least ${minimum.width}×${minimum.height}`);
+      throw new PixooItemError(index, item, `${w}×${h} px · 最小尺寸 / requires at least ${minimum.width}×${minimum.height} px`);
     }
   }
 }

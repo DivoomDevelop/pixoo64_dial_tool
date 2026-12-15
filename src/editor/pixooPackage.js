@@ -2,6 +2,7 @@ import { strToU8, unzipSync, zipSync } from "fflate";
 import { fetchFirmware } from "./pixooAssets.js";
 import { readConfig, readJsonBytes, writeConfig } from "./pixooConfig.js";
 import { decodePixooImage, encodePixooImage } from "./pixooImage.js";
+import { PixooItemError } from "./pixooItemError.js";
 
 const maxArchive = 64 * 1024 * 1024;
 const cfgPath = (id) => "clock/" + id + ".cfg";
@@ -17,9 +18,11 @@ export async function getBytes(asset) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-export function nativePart(bytes, item) {
+export function nativePart(bytes, item, index) {
   if (!item || item.w < 1 || item.h < 1 || item.w > 64 || item.h > 64) {
-    throw new Error("Image element width and height must be 1–64");
+    const message = "Image element width and height must be 1–64";
+    if (item && index != null) throw new PixooItemError(index, item, `${item.w}×${item.h} px · ${message}`);
+    throw new Error(message);
   }
   const { width, height, frames } = decodePixooImage(bytes);
   const converted = frames.map(({ rgb, delay }) => {
@@ -51,11 +54,14 @@ export async function makeArchive(design, catalog) {
   for (const [slot, asset] of parts) {
     const matchingItems = design.config.ItemList.filter((item) => typeSlots.get(item.type) === Number(slot));
     const [item] = matchingItems;
-    if (!asset.file && !asset.native && matchingItems.some((other) => other.w !== item.w || other.h !== item.h)) {
-      throw new Error("Elements sharing image slot " + slot + " must use the same size");
+    const index = design.config.ItemList.indexOf(item);
+    const mismatch = matchingItems.find((other) => other.w !== item.w || other.h !== item.h);
+    if (!asset.file && !asset.native && mismatch) {
+      throw new PixooItemError(design.config.ItemList.indexOf(mismatch), mismatch,
+        `${mismatch.w}×${mismatch.h} → ${item.w}×${item.h} px · Elements sharing image slot ${slot} must use the same size (#${index})`);
     }
     const bytes = await getBytes(asset);
-    entries[partPath(id, slot, catalog.slotCount)] = asset.file || asset.native ? bytes : nativePart(bytes, item);
+    entries[partPath(id, slot, catalog.slotCount)] = asset.file || asset.native ? bytes : nativePart(bytes, item, index);
   }
   if (design.appPreview) {
     manifest.preview = "app-preview/" + (/^image\/(?:png|jpeg|webp|gif)$/.test(design.appPreview.blob.type)

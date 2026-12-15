@@ -43,7 +43,7 @@ export async function makeCloudDraft(design, types, cover) {
     if (!asset) continue;
     if (!images.has(slot)) images.set(slot, await getBytes(asset));
     const bytes = images.get(slot);
-    elements[index] = asset.file || asset.native ? bytes : nativePart(bytes, item);
+    elements[index] = asset.file || asset.native ? bytes : nativePart(bytes, item, index);
   }
   const background = design.background ? await getBytes(design.background)
     : design.config.DeviceImageUrl ? null

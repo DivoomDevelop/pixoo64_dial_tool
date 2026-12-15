@@ -29,6 +29,24 @@ test("image rules match selectable firmware types and reject unsafe display size
   assert.throws(() => writeConfig(config), /legacy custom-dial/);
 });
 
+test("validation uses the visible row and label even for duplicate types", async () => {
+  const config = newConfig(20001);
+  const spectrum = makeItem({ type: 34, x: 33, y: 48, w: 31, h: 16 });
+  config.ItemList = [spectrum, { ...spectrum, w: 30 }];
+  assert.throws(() => writeConfig(config), error => {
+    assert.equal(error.format(type => type === 34 ? "频谱" : ""), "#1 · 频谱 · 30×16 px · 最小尺寸 / requires at least 31×16 px");
+    return true;
+  });
+  config.ItemList[1] = makeItem({ type: 118, info: "报价" });
+  assert.throws(() => writeConfig(config), /#1 · 报价 · .*legacy custom-dial/);
+  const logo = makeItem({ type: 13, w: 12, h: 8, info: "Logo" });
+  config.ItemList = [spectrum, logo, { ...logo, w: 14 }];
+  const design = { config, parts: { 29: { blob: new Blob() } } };
+  await assert.rejects(makeArchive(design, catalog), /#2 · Logo · 14×8 → 12×8 px .*\(#1\)/);
+  config.ItemList = [{ ...logo, w: 65 }];
+  await assert.rejects(makeArchive(design, catalog), /#0 · Logo · 65×8 px/);
+});
+
 test("factory configurations preserve native CSV, AppList, and SDK IDs", async () => {
   assert.deepEqual(catalog.templates.map(({ id }) => id), [625, 212, 144, 122, 128, 126, 132, 108, 178]);
   assert.equal(catalog.types.find(({ id }) => id === 13).slot, 29);
