@@ -8,14 +8,14 @@ Design and preview 64 × 64 watchfaces for Divoom PIXOO64 devices. The desktop e
 
 | Platform | Package |
 | --- | --- |
-| Windows 64-bit | [Download Windows installer (.exe)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.16/PIXOO64-Watchface-Editor-0.1.16-win-x64-setup.exe) |
-| Windows 64-bit | [Download Windows portable version (.exe)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.16/PIXOO64-Watchface-Editor-0.1.16-win-x64-portable.exe) |
-| Mac with Apple silicon | [Download Apple silicon installer (.dmg)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.16/PIXOO64-Watchface-Editor-0.1.16-mac-arm64.dmg) |
-| Mac with an Intel processor | [Download Intel Mac installer (.dmg)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.16/PIXOO64-Watchface-Editor-0.1.16-mac-x64.dmg) |
+| Windows 64-bit | [Download Windows installer (.exe)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.17/PIXOO64-Watchface-Editor-0.1.17-win-x64-setup.exe) |
+| Windows 64-bit | [Download Windows portable version (.exe)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.17/PIXOO64-Watchface-Editor-0.1.17-win-x64-portable.exe) |
+| Mac with Apple silicon | [Download Apple silicon installer (.dmg)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.17/PIXOO64-Watchface-Editor-0.1.17-mac-arm64.dmg) |
+| Mac with an Intel processor | [Download Intel Mac installer (.dmg)](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.17/PIXOO64-Watchface-Editor-0.1.17-mac-x64.dmg) |
 
-Version 0.1.16 is a prerelease. Each package includes nine offline templates and PIXOO64 fonts. Both Windows packages are unsigned. The macOS apps use ad-hoc signing and are distributed without Apple notarization.
+Version 0.1.17 is a prerelease. Each package includes nine offline templates and PIXOO64 fonts. Both Windows packages are unsigned. The macOS apps use ad-hoc signing and are distributed without Apple notarization.
 
-[Release notes and all downloads](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/tag/desktop-test-v0.1.16) · [SHA-256 checksums](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.16/SHA256SUMS.txt)
+[Release notes and all downloads](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/tag/desktop-test-v0.1.17) · [SHA-256 checksums](https://github.com/DivoomDevelop/pixoo64_dial_tool/releases/download/desktop-test-v0.1.17/SHA256SUMS.txt)
 
 ## Run or build from source
 
