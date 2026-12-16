@@ -50,7 +50,7 @@ Connect your computer and PIXOO64 to the same local network. Refresh the LAN dev
 - Uploading locks the design to its DeviceId and ClockId. Use **Review History** on its card to see the status and comments for that upload. If an older version uploaded one design to several devices, each device gets an independent copy of the last local design.
 - **Create New Watchface** saves the first online version and asks the selected device to switch to it. Online ClockIds use the 60001–69999 range. When necessary, the editor allocates an available ID after confirmation. A new watchface is private by default. Select the sharing option to submit it for review.
 - **Update Online Watchface** uploads edits to a watchface that already has an online version and accepts a note describing the changes. If the device is displaying that watchface, the editor requests a reload. **Apply Watchface Configuration** updates the configuration and switches the device. Both actions are disabled when the editor detects no changes since the last upload.
-- The editor uses the current canvas as the app preview by default. A custom preview must be square and at most 500 × 500 pixels. The editor generates a 60 × 60 JPG for the device and reports any elements that are missing a required image before allowing creation or upload.
+- The editor generates a 500 × 500 JPG preview from the current watchface by default. Custom square images larger than 500 × 500 pixels are reduced to that size. Smaller images keep their original dimensions. The editor reports any elements that are missing a required image before allowing creation or upload.
 
 ## External data sources
 

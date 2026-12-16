@@ -65,7 +65,7 @@ export function createOnlineUi({ el, t, selectedDevice, activeDesign, types, sav
   async function publication(source, elementTypes, includeAutomaticCover) {
     const manualCover = source.appPreview?.blob;
     const cover = manualCover || includeAutomaticCover
-      ? await makeCover(manualCover ?? await snapshot(source))
+      ? await makeCover(manualCover ?? await snapshot(source), { automatic: !manualCover })
       : null;
     const draft = await makeCloudDraft(source, elementTypes, cover);
     const previewText = manualCover ? undefined : source.config.ItemList.map(item => item.previewText || "");

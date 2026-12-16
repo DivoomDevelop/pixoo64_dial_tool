@@ -80,24 +80,24 @@ const termsByLocale = {
 };
 
 const uploadHints = {
-  "en-US": "Leave blank to use the current watchface as the app preview. A custom image must be square and at most 500 × 500 px. Both are saved as a 60 × 60 JPG.|Select an image file for each of these elements: {items}.",
-  "zh-CN": "未选择时，APP 预览图取自当前表盘。也可选择不超过 500 × 500 像素的正方形图片。预览图统一保存为 60 × 60 JPG。|请为以下元素选择图像文件：{items}。",
-  "zh-TW": "未選擇時，APP 預覽圖取自目前的錶盤。也可選擇不超過 500 × 500 像素的正方形圖片。預覽圖統一儲存為 60 × 60 JPG。|請為下列元素選擇圖像檔案：{items}。",
-  "ja-JP": "画像を選ばない場合は、現在の文字盤からアプリ用プレビューを生成します。独自画像は最大500×500ピクセルの正方形にしてください。プレビューは60×60のJPGで保存します。|次の要素の画像ファイルを選択してください：{items}。",
-  "th-TH": "หากไม่เลือกภาพ ระบบจะใช้หน้าปัดปัจจุบันเป็นภาพตัวอย่างในแอป ภาพที่เลือกต้องเป็นสี่เหลี่ยมจัตุรัสไม่เกิน 500 × 500 พิกเซล ภาพตัวอย่างจะบันทึกเป็น JPG ขนาด 60 × 60 พิกเซล|เลือกไฟล์ภาพสำหรับองค์ประกอบต่อไปนี้: {items}",
-  "fr-FR": "Sans image choisie, l’aperçu de l’application est généré à partir du cadran actuel. L’image personnalisée doit être carrée et ne pas dépasser 500 × 500 px. L’aperçu est enregistré en JPG de 60 × 60 px.|Sélectionnez un fichier image pour chacun de ces éléments : {items}.",
-  "it-IT": "Se non scegli un’immagine, l’anteprima dell’app viene generata dal quadrante attuale. Un’immagine personalizzata deve essere quadrata e non superare 500 × 500 px. L’anteprima viene salvata in JPG da 60 × 60 px.|Seleziona un file immagine per ciascuno di questi elementi: {items}.",
-  "vi-VN": "Nếu không chọn ảnh, bản xem trước trong ứng dụng sẽ được tạo từ mặt đồng hồ hiện tại. Ảnh tùy chỉnh phải vuông và không vượt quá 500 × 500 px. Bản xem trước được lưu ở dạng JPG 60 × 60 px.|Chọn tệp ảnh cho từng phần tử sau: {items}.",
-  "es-ES": "Si no eliges una imagen, se genera la vista previa de la aplicación a partir de la esfera actual. La imagen personalizada debe ser cuadrada y de 500 × 500 px como máximo. La vista previa se guarda como JPG de 60 × 60 px.|Selecciona un archivo de imagen para cada uno de estos elementos: {items}.",
-  "de-DE": "Ohne Bildauswahl wird die App-Vorschau aus dem aktuellen Zifferblatt erstellt. Ein eigenes Bild muss quadratisch und höchstens 500 × 500 px groß sein. Die Vorschau wird als JPG mit 60 × 60 px gespeichert.|Wähle für jedes dieser Elemente eine Bilddatei aus: {items}.",
-  "ru-RU": "Если изображение не выбрано, предпросмотр для приложения создаётся из текущего циферблата. Своё изображение должно быть квадратным, не больше 500 × 500 пикселей. Предпросмотр сохраняется в JPG размером 60 × 60 пикселей.|Выберите файл изображения для каждого из этих элементов: {items}.",
-  "pt-PT": "Se não selecionar uma imagem, a pré-visualização da aplicação é gerada a partir do mostrador atual. A imagem personalizada deve ser quadrada e ter, no máximo, 500 × 500 px. A pré-visualização é guardada em JPG de 60 × 60 px.|Selecione um ficheiro de imagem para cada um destes elementos: {items}.",
-  "ko-KR": "이미지를 선택하지 않으면 현재 워치페이스로 앱 미리보기를 만듭니다. 사용자 이미지는 최대 500 × 500픽셀의 정사각형이어야 합니다. 미리보기는 60 × 60픽셀 JPG로 저장됩니다.|다음 요소마다 이미지 파일을 선택하세요: {items}.",
-  "sv-SE": "Om du inte väljer en bild skapas appens förhandsvisning från den aktuella urtavlan. En egen bild måste vara kvadratisk och högst 500 × 500 px. Förhandsvisningen sparas som JPG i 60 × 60 px.|Välj en bildfil för vart och ett av följande element: {items}.",
-  "uk-UA": "Якщо зображення не вибрано, передогляд для застосунку створюється з поточного циферблата. Власне зображення має бути квадратним, не більше ніж 500 × 500 пікселів. Передогляд зберігається у JPG розміром 60 × 60 пікселів.|Виберіть файл зображення для кожного з цих елементів: {items}.",
-  "da-DK": "Hvis du ikke vælger et billede, genereres appens forhåndsvisning ud fra den aktuelle urskive. Et eget billede skal være kvadratisk og højst 500 × 500 px. Forhåndsvisningen gemmes som JPG i 60 × 60 px.|Vælg en billedfil for hvert af disse elementer: {items}.",
-  "tr-TR": "Görsel seçmezseniz uygulama önizlemesi geçerli kadrandan oluşturulur. Özel görsel kare olmalı ve 500 × 500 pikseli aşmamalıdır. Önizleme 60 × 60 piksel JPG olarak kaydedilir.|Bu öğelerin her biri için bir görsel dosyası seçin: {items}.",
-  "id-ID": "Jika tidak memilih gambar, pratinjau aplikasi dibuat dari tampilan jam saat ini. Gambar khusus harus persegi dan tidak lebih dari 500 × 500 piksel. Pratinjau disimpan sebagai JPG berukuran 60 × 60 piksel.|Pilih berkas gambar untuk setiap elemen berikut: {items}."
+  "en-US": "By default, the current watchface is saved as a 500 × 500 JPG. Custom square images are only resized if larger than 500 × 500 px.|Select an image file for each of these elements: {items}.",
+  "zh-CN": "默认从当前表盘生成 500 × 500 的 JPG 预览图。自选正方形图片超过 500 × 500 像素时自动缩小，其余保留原尺寸。|请为以下元素选择图像文件：{items}。",
+  "zh-TW": "預設從目前的錶盤產生 500 × 500 的 JPG 預覽圖。自選正方形圖片超過 500 × 500 像素時自動縮小，其餘保留原尺寸。|請為下列元素選擇圖像檔案：{items}。",
+  "ja-JP": "現在の文字盤から500×500ピクセルのJPGプレビューを自動生成します。選択した正方形の画像は、500×500ピクセルを超える場合のみ縮小します。|次の要素の画像ファイルを選択してください：{items}。",
+  "th-TH": "ระบบสร้างภาพตัวอย่าง JPG ขนาด 500 × 500 พิกเซลจากหน้าปัดปัจจุบันโดยอัตโนมัติ ภาพสี่เหลี่ยมจัตุรัสที่เลือกจะถูกย่อเมื่อมีขนาดใหญ่กว่า 500 × 500 พิกเซลเท่านั้น|เลือกไฟล์ภาพสำหรับองค์ประกอบต่อไปนี้: {items}",
+  "fr-FR": "Par défaut, le cadran actuel sert d’aperçu JPG de 500 × 500 px. Les images carrées choisies ne sont réduites que si elles dépassent 500 × 500 px.|Sélectionnez un fichier image pour chacun de ces éléments : {items}.",
+  "it-IT": "Il quadrante attuale genera un’anteprima JPG di 500 × 500 px. Le immagini quadrate scelte vengono ridotte solo se superano 500 × 500 px.|Seleziona un file immagine per ciascuno di questi elementi: {items}.",
+  "vi-VN": "Mặc định, bản xem trước JPG 500 × 500 px được tạo từ mặt đồng hồ hiện tại. Ảnh vuông bạn chọn chỉ được thu nhỏ nếu lớn hơn 500 × 500 px.|Chọn tệp ảnh cho từng phần tử sau: {items}.",
+  "es-ES": "Por defecto, la esfera actual genera una vista previa JPG de 500 × 500 px. Las imágenes cuadradas elegidas solo se reducen si superan los 500 × 500 px.|Selecciona un archivo de imagen para cada uno de estos elementos: {items}.",
+  "de-DE": "Aus dem aktuellen Zifferblatt wird automatisch eine JPG-Vorschau mit 500 × 500 px erstellt. Eigene quadratische Bilder werden nur verkleinert, wenn sie größer als 500 × 500 px sind.|Wähle für jedes dieser Elemente eine Bilddatei aus: {items}.",
+  "ru-RU": "Из текущего циферблата автоматически создаётся превью JPG размером 500 × 500 пикселей. Выбранные квадратные изображения уменьшаются, только если они больше 500 × 500 пикселей.|Выберите файл изображения для каждого из этих элементов: {items}.",
+  "pt-PT": "Por predefinição, o mostrador atual gera uma pré-visualização JPG de 500 × 500 px. As imagens quadradas escolhidas só são reduzidas se excederem 500 × 500 px.|Selecione um ficheiro de imagem para cada um destes elementos: {items}.",
+  "ko-KR": "현재 워치페이스에서 500 × 500픽셀 JPG 미리보기를 자동으로 만듭니다. 직접 선택한 정사각형 이미지는 500 × 500픽셀보다 클 때만 축소합니다.|다음 요소마다 이미지 파일을 선택하세요: {items}.",
+  "sv-SE": "Den aktuella urtavlan används automatiskt för en JPG-förhandsvisning på 500 × 500 px. Egna kvadratiska bilder förminskas bara om de är större än 500 × 500 px.|Välj en bildfil för vart och ett av följande element: {items}.",
+  "uk-UA": "З поточного циферблата автоматично створюється попередній перегляд у форматі JPG розміром 500 × 500 пікселів. Вибрані квадратні зображення зменшуються, лише якщо вони більші за 500 × 500 пікселів.|Виберіть файл зображення для кожного з цих елементів: {items}.",
+  "da-DK": "Den aktuelle urskive bruges automatisk til en JPG-forhåndsvisning på 500 × 500 px. Egne kvadratiske billeder formindskes kun, hvis de er større end 500 × 500 px.|Vælg en billedfil for hvert af disse elementer: {items}.",
+  "tr-TR": "Geçerli kadrandan otomatik olarak 500 × 500 piksel JPG önizlemesi oluşturulur. Seçtiğiniz kare resimler yalnızca 500 × 500 pikselden büyükse küçültülür.|Bu öğelerin her biri için bir görsel dosyası seçin: {items}.",
+  "id-ID": "Secara default, pratinjau JPG 500 × 500 piksel dibuat dari tampilan jam saat ini. Gambar persegi yang Anda pilih hanya diperkecil jika ukurannya melebihi 500 × 500 piksel.|Pilih berkas gambar untuk setiap elemen berikut: {items}."
 };
 
 const onlineClockIdsFull = {

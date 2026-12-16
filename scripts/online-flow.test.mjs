@@ -43,11 +43,11 @@ class Control extends EventTarget {
   focus() {}
 }
 
-for (const { share, startId } of [
-  { share: false, startId: 625 },
-  { share: false, startId: clockId },
-  { share: false, startId: FIRST_ONLINE_CLOCK_ID },
-  { share: true, startId: FIRST_ONLINE_CLOCK_ID + 2 }
+for (const { share, startId, manualSize, expectedSize } of [
+  { share: false, startId: 625, manualSize: 64, expectedSize: 64 },
+  { share: false, startId: clockId, manualSize: 256, expectedSize: 256 },
+  { share: false, startId: FIRST_ONLINE_CLOCK_ID, manualSize: 500, expectedSize: 500 },
+  { share: true, startId: FIRST_ONLINE_CLOCK_ID + 2, manualSize: 1024, expectedSize: 500 }
 ]) {
   test(`first create from ClockId ${startId} is ${share ? "submitted for review" : "private"} and enables online updates`, async t => {
     const row = design();
@@ -86,16 +86,23 @@ for (const { share, startId } of [
     } };
     globalThis.createImageBitmap = async source => {
       coverSources.push(source);
-      return { width: 64, height: 64, close() {} };
+      const size = source === frame ? 64 : manualSize;
+      return { width: size, height: size, close() {} };
     };
     globalThis.document = {
       querySelector: () => ({}),
       createElement: () => ({
-        getContext: () => ({ drawImage() {} }),
+        getContext: () => ({
+          drawImage(source, ...rect) {
+            const size = row.appPreview ? expectedSize : 500;
+            assert.deepEqual(rect, [0, 0, size, size]);
+            assert.equal(this.imageSmoothingEnabled, Boolean(row.appPreview));
+          }
+        }),
         toBlob(callback, mime) {
           assert.equal(mime, "image/jpeg");
-          assert.equal(this.width, 60);
-          assert.equal(this.height, 60);
+          assert.equal(this.width, row.appPreview ? expectedSize : 500);
+          assert.equal(this.height, this.width);
           callback(new Blob([jpeg]));
         }
       })
